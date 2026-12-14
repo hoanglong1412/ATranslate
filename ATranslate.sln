@@ -16,6 +16,105 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".claude", ".claude", "{F6510A20-EBA0-7BB3-392B-E10C7E27FCE4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "commands", "commands", "{3E960C20-C8AA-9D5C-8DEA-AB0F2D00F391}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "opsx", "opsx", "{D7C1039A-AA42-2599-0AEE-1BDA770C7E49}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\commands\opsx\apply.md = .claude\commands\opsx\apply.md
+		.claude\commands\opsx\archive.md = .claude\commands\opsx\archive.md
+		.claude\commands\opsx\bulk-archive.md = .claude\commands\opsx\bulk-archive.md
+		.claude\commands\opsx\continue.md = .claude\commands\opsx\continue.md
+		.claude\commands\opsx\explore.md = .claude\commands\opsx\explore.md
+		.claude\commands\opsx\ff.md = .claude\commands\opsx\ff.md
+		.claude\commands\opsx\new.md = .claude\commands\opsx\new.md
+		.claude\commands\opsx\onboard.md = .claude\commands\opsx\onboard.md
+		.claude\commands\opsx\propose.md = .claude\commands\opsx\propose.md
+		.claude\commands\opsx\sync.md = .claude\commands\opsx\sync.md
+		.claude\commands\opsx\update.md = .claude\commands\opsx\update.md
+		.claude\commands\opsx\verify.md = .claude\commands\opsx\verify.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "skills", "skills", "{757937F2-F691-3908-04A6-C16F6834F806}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-apply-change", "openspec-apply-change", "{2A439A17-0589-0D47-C945-572246741209}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-apply-change\SKILL.md = .claude\skills\openspec-apply-change\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-archive-change", "openspec-archive-change", "{083AF068-E7AF-8F85-D24B-0B02FD89F3FF}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-archive-change\SKILL.md = .claude\skills\openspec-archive-change\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-bulk-archive-change", "openspec-bulk-archive-change", "{4D41C37A-1995-D214-4F69-679D03343BD6}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-bulk-archive-change\SKILL.md = .claude\skills\openspec-bulk-archive-change\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-continue-change", "openspec-continue-change", "{D5970BE8-65D3-7F8D-BC0A-340B935ED11F}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-continue-change\SKILL.md = .claude\skills\openspec-continue-change\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-explore", "openspec-explore", "{07E91C50-B667-F013-65C5-0B8DC5B54F70}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-explore\SKILL.md = .claude\skills\openspec-explore\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-ff-change", "openspec-ff-change", "{67E0AC0A-35F1-7526-ABDD-AD4B2584FC3D}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-ff-change\SKILL.md = .claude\skills\openspec-ff-change\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-new-change", "openspec-new-change", "{9A2166C8-505B-219B-B3A5-2A55F8B18CB3}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-new-change\SKILL.md = .claude\skills\openspec-new-change\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-onboard", "openspec-onboard", "{51690933-A197-ABF8-050B-442DB856AB60}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-onboard\SKILL.md = .claude\skills\openspec-onboard\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-propose", "openspec-propose", "{1EE4EBB4-E291-ABCA-8E20-317D3DACF7BF}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-propose\SKILL.md = .claude\skills\openspec-propose\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-sync-specs", "openspec-sync-specs", "{8339A585-E526-3309-B5C9-CE6FFD515E25}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-sync-specs\SKILL.md = .claude\skills\openspec-sync-specs\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-update-change", "openspec-update-change", "{4D93A35C-AA93-0714-0DFC-EAB50F5E5A34}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-update-change\SKILL.md = .claude\skills\openspec-update-change\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec-verify-change", "openspec-verify-change", "{D0AC8003-10B0-153E-F864-77174B6FE894}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\openspec-verify-change\SKILL.md = .claude\skills\openspec-verify-change\SKILL.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openspec", "openspec", "{B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\config.yaml = openspec\config.yaml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "changes", "changes", "{0D659007-C537-7042-46E9-8F16691410A2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "archive", "archive", "{2F6C69E2-5701-8411-EF1A-530B204C4D0A}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\archive\.gitkeep = openspec\changes\archive\.gitkeep
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "specs", "specs", "{35AD747E-D8F9-678F-54BC-8A4E954C7157}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\specs\.gitkeep = openspec\specs\.gitkeep
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -32,5 +131,27 @@ Global
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {E5C984A0-8222-4D73-8607-8F495975019B}
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{F6510A20-EBA0-7BB3-392B-E10C7E27FCE4} = {6B1F2C84-3A57-4E0D-9C1B-7D2E5A8F4B19}
+		{3E960C20-C8AA-9D5C-8DEA-AB0F2D00F391} = {F6510A20-EBA0-7BB3-392B-E10C7E27FCE4}
+		{D7C1039A-AA42-2599-0AEE-1BDA770C7E49} = {3E960C20-C8AA-9D5C-8DEA-AB0F2D00F391}
+		{757937F2-F691-3908-04A6-C16F6834F806} = {F6510A20-EBA0-7BB3-392B-E10C7E27FCE4}
+		{2A439A17-0589-0D47-C945-572246741209} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{083AF068-E7AF-8F85-D24B-0B02FD89F3FF} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{4D41C37A-1995-D214-4F69-679D03343BD6} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{D5970BE8-65D3-7F8D-BC0A-340B935ED11F} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{07E91C50-B667-F013-65C5-0B8DC5B54F70} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{67E0AC0A-35F1-7526-ABDD-AD4B2584FC3D} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{9A2166C8-505B-219B-B3A5-2A55F8B18CB3} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{51690933-A197-ABF8-050B-442DB856AB60} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{1EE4EBB4-E291-ABCA-8E20-317D3DACF7BF} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{8339A585-E526-3309-B5C9-CE6FFD515E25} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{4D93A35C-AA93-0714-0DFC-EAB50F5E5A34} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{D0AC8003-10B0-153E-F864-77174B6FE894} = {757937F2-F691-3908-04A6-C16F6834F806}
+		{B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC} = {6B1F2C84-3A57-4E0D-9C1B-7D2E5A8F4B19}
+		{0D659007-C537-7042-46E9-8F16691410A2} = {B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC}
+		{2F6C69E2-5701-8411-EF1A-530B204C4D0A} = {0D659007-C537-7042-46E9-8F16691410A2}
+		{35AD747E-D8F9-678F-54BC-8A4E954C7157} = {B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC}
 	EndGlobalSection
 EndGlobal
