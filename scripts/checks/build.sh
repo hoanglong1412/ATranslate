@@ -1,18 +1,14 @@
 #!/bin/sh
 # Build the solution in Debug and Release and fail on any error or warning.
-# Shared by the Git pre-commit hook and the Claude Code Stop hook.
 #
-# Usage: sh scripts/check-build.sh
+# Usage: sh scripts/checks/build.sh
 # Note: it builds the files on disk, including changes that are not staged.
 
-# Exit codes returned to the caller.
-readonly EXIT_OK=0             # Both configurations built with no warnings.
-readonly EXIT_BUILD_ERROR=1    # The build failed with at least one error.
-readonly EXIT_BUILD_WARNING=2  # The build succeeded but reported warnings.
-readonly EXIT_SETUP_ERROR=3    # The check could not run (no repo root or no dotnet).
+# Exit codes are declared in scripts/lib/constants.sh.
 
 # Run from the repository root, wherever the script was called from.
-cd "$(dirname "$0")/.." || exit "$EXIT_SETUP_ERROR"
+cd "$(dirname "$0")/../.." || exit
+. scripts/lib/constants.sh || exit
 
 if ! command -v dotnet >/dev/null 2>&1; then
     echo "check-build: dotnet was not found on PATH." >&2
@@ -46,5 +42,4 @@ for config in Debug Release; do
     fi
 done
 
-echo "check-build: Debug and Release are clean." >&2
 exit "$EXIT_OK"

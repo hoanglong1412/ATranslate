@@ -1,5 +1,14 @@
 #!/bin/sh
-# Git pre-commit hook: abort the commit unless the build is clean.
-# Git treats any non-zero exit code as "abort"; see scripts/check-build.sh
-# for what each code means. Bypass once with: git commit --no-verify
-exec sh scripts/check-build.sh
+# Git pre-commit hook: abort the commit when any step of the pipeline fails.
+# Git treats any non-zero exit code as "abort". Bypass once with:
+# git commit --no-verify
+#
+# Steps run from top to bottom. "stop" skips the steps below on failure,
+# "continue" runs them anyway. See scripts/lib/run-pipeline.sh.
+# The values come from scripts/lib/constants.sh.
+. scripts/lib/constants.sh || exit
+exec sh scripts/lib/run-pipeline.sh <<PIPELINE
+# on_failure  script
+$ON_FAILURE_STOP      scripts/checks/format.sh
+$ON_FAILURE_STOP      scripts/checks/build.sh
+PIPELINE

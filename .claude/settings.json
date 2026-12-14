@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/claude-stop.sh\"",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/hooks/claude-stop.sh\"",
             "timeout": 300
           }
         ]
