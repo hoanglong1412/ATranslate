@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/scripts/hooks/claude-stop.ps1\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}

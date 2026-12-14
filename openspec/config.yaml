@@ -1,0 +1,20 @@
+schema: spec-driven
+
+context: |
+  The reviewer reads and edits Vietnamese copies of change artifacts.
+  Whenever you create or update a file under openspec/changes/<name>/, also write
+  its Vietnamese copy under openspec/changes.vn/<name>/ at the same relative path,
+  with the .vn.md suffix (proposal.md -> proposal.vn.md).
+  Never put .vn.md files under openspec/changes/.
+  The English file is what OpenSpec reads. Keep both in sync.
+  Keep headings, IDs, checkboxes, file paths and code identifiers unchanged.
+
+operations:
+  apply:
+    guidance:
+      - Before implementing, compare each .vn.md file with its English file. If the reviewer changed the Vietnamese one, update the English file first and report what changed.
+      - When you check off a task, check it off in tasks.vn.md too.
+  archive:
+    guidance:
+      - Before archiving, confirm the English files include every edit made in the .vn.md files.
+      - After archiving, move openspec/changes.vn/<name>/ to openspec/changes.vn/archive/ using the same dated folder name.

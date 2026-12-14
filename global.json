@@ -1,0 +1,15 @@
+// Selects the .NET SDK that the dotnet command uses in this repository.
+//
+// Why: without this file dotnet picks the newest SDK installed on the machine.
+// GitHub runners ship several SDKs, and a newer one can add warnings or format
+// differently. The checks treat warnings as errors, so a build could pass
+// locally and fail on GitHub.
+//
+// version     : the lowest SDK version accepted.
+// rollForward : latestFeature also accepts a newer 8.0 SDK, but not .NET 9+.
+{
+  "sdk": {
+    "version": "8.0.301",
+    "rollForward": "latestFeature"
+  }
+}

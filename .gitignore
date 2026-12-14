@@ -483,6 +483,10 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# File cá nhân, không commit
+# Personal files, never committed
 *.local
 *.local.*
+
+# Keep the report folder, ignore the reports written by scripts/lib/pipeline-runner.ps1
+scripts/report/*
+!scripts/report/.gitkeep
