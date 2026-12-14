@@ -13,6 +13,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		CLAUDE.local.md = CLAUDE.local.md
 		CLAUDE.md = CLAUDE.md
 		Directory.Build.props = Directory.Build.props
+		global.json = global.json
 		README.md = README.md
 	EndProjectSection
 EndProject
@@ -139,6 +140,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "hooks", "hooks", "{B25A7C49
 	ProjectSection(SolutionItems) = preProject
 		scripts\hooks\claude-stop.ps1 = scripts\hooks\claude-stop.ps1
 		scripts\hooks\git-pre-commit.ps1 = scripts\hooks\git-pre-commit.ps1
+		scripts\hooks\github-on-push.ps1 = scripts\hooks\github-on-push.ps1
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{C36B8D5A-9FBE-4D73-A50C-71D2A34F6EB8}"
@@ -150,12 +152,20 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pipeline", "pipeline", "{D47C9E6B-A0CF-4E84-B61D-82E3B4507FC9}"
 	ProjectSection(SolutionItems) = preProject
 		scripts\pipeline\claude-stop.json = scripts\pipeline\claude-stop.json
-		scripts\pipeline\pre-commit.json = scripts\pipeline\pre-commit.json
+		scripts\pipeline\github-on-push.json = scripts\pipeline\github-on-push.json
+		scripts\pipeline\git-pre-commit.json = scripts\pipeline\git-pre-commit.json
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "report", "report", "{E58DAF7C-B1D0-4F95-872E-93F4C5618AD0}"
 	ProjectSection(SolutionItems) = preProject
 		scripts\report\.gitkeep = scripts\report\.gitkeep
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{F69EB08D-C2E1-40A6-983F-A405D6729BE1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{07AFC19E-D3F2-41B7-A940-B516E783ACF2}"
+	ProjectSection(SolutionItems) = preProject
+		.github\workflows\on-push.yml = .github\workflows\on-push.yml
 	EndProjectSection
 EndProject
 Global
@@ -176,6 +186,8 @@ Global
 		SolutionGuid = {E5C984A0-8222-4D73-8607-8F495975019B}
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{F69EB08D-C2E1-40A6-983F-A405D6729BE1} = {6B1F2C84-3A57-4E0D-9C1B-7D2E5A8F4B19}
+		{07AFC19E-D3F2-41B7-A940-B516E783ACF2} = {F69EB08D-C2E1-40A6-983F-A405D6729BE1}
 		{A14F6B38-7D9C-4B51-83EA-5FB0812D4C96} = {9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}
 		{B25A7C49-8EAD-4C62-94FB-60C1923E5DA7} = {9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}
 		{C36B8D5A-9FBE-4D73-A50C-71D2A34F6EB8} = {9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}

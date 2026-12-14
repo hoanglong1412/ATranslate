@@ -1,0 +1,33 @@
+name: on-push
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # WPF only builds on Windows.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Installs the SDK named in global.json.
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # The same pipeline runner as the local hooks. The checks to run are listed
+      # in scripts/pipeline/github-on-push.json.
+      - name: Run checks
+        shell: powershell
+        run: powershell -NoProfile -File scripts/hooks/github-on-push.ps1
+
+      # The runner machine is discarded, so keep the report with the run.
+      - name: Upload pipeline report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pipeline-report
+          path: scripts/report/*.json
+          if-no-files-found: ignore

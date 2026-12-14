@@ -1,0 +1,15 @@
+// Pipeline config. Lines starting with // are comments; do not put comments
+// after a value. Field reference: scripts/README.md.
+//
+// settings.export_report : yes | no | failure_only   (default: failure_only)
+// steps[].on_failure     : stop | continue | skip | retry,<count>
+{
+  "name": "git-pre-commit",
+  "settings": {
+    "export_report": "failure_only"
+  },
+  "steps": [
+    { "id": "format", "script": "scripts/checks/format.ps1", "on_failure": "stop" },
+    { "id": "build", "script": "scripts/checks/build.ps1", "on_failure": "stop" }
+  ]
+}

@@ -47,7 +47,7 @@ function Read-Pipeline([string] $Path) {
     if ($pipeline.name -notmatch '^[A-Za-z0-9_-]+$') { throw "'name' may only contain letters, digits, '-' and '_'" }
     if (-not $pipeline.steps) { throw "'steps' is missing or empty" }
 
-    $exportReport = [ReportPolicy]::Yes  # Default when the setting is absent.
+    $exportReport = [ReportPolicy]::FailureOnly  # Default when the setting is absent.
     if ($pipeline.settings) {
         foreach ($field in $pipeline.settings.PSObject.Properties.Name) {
             if ($field -cne 'export_report') { throw "unknown setting '$field'" }

@@ -1,6 +1,7 @@
 # Check scripts
 
-Format and build checks that run before a Git commit and before Claude Code ends a turn.
+Format and build checks that run before a Git commit, before Claude Code ends a turn, and on every
+push to GitHub.
 Written for Windows PowerShell 5.1, which ships with Windows.
 
 ## Layout
@@ -11,14 +12,18 @@ Written for Windows PowerShell 5.1, which ships with Windows.
 | `hooks/` | Entry point of each hook |
 | `lib/` | Shared constants and the pipeline runner |
 | `pipeline/` | One JSON config per pipeline |
-| `report/` | One report per run. Only `.gitkeep` is committed |
+| `report/` | Pipeline reports. Only `.gitkeep` is committed |
 
 ## Hooks
 
 | Hook | Called from | Config |
 |---|---|---|
-| `hooks/git-pre-commit.ps1` | `.githooks/pre-commit` | `pipeline/pre-commit.json` |
+| `hooks/git-pre-commit.ps1` | `.githooks/pre-commit` | `pipeline/git-pre-commit.json` |
 | `hooks/claude-stop.ps1` | `.claude/settings.json` | `pipeline/claude-stop.json` |
+| `hooks/github-on-push.ps1` | `.github/workflows/on-push.yml` | `pipeline/github-on-push.json` |
+
+The GitHub workflow uploads any report as the `pipeline-report` artifact of the run. `global.json`
+at the repository root keeps GitHub and local machines on the .NET 8 SDK.
 
 The first build of the solution sets `core.hooksPath`. To enable the Git hook without building:
 
@@ -35,7 +40,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ## Run a pipeline by hand
 
 ```powershell
-powershell -NoProfile -File scripts/lib/pipeline-runner.ps1 -Config scripts/pipeline/pre-commit.json
+powershell -NoProfile -File scripts/lib/pipeline-runner.ps1 -Config scripts/pipeline/git-pre-commit.json
 ```
 
 ## Pipeline config
@@ -45,7 +50,7 @@ JSON is used because Windows PowerShell 5.1 reads it without extra modules.
 ```jsonc
 // Lines starting with // are comments.
 {
-  "name": "pre-commit",
+  "name": "git-pre-commit",
   "settings": { "export_report": "failure_only" },
   "steps": [
     { "id": "format", "script": "scripts/checks/format.ps1", "on_failure": "stop" },
@@ -55,7 +60,7 @@ JSON is used because Windows PowerShell 5.1 reads it without extra modules.
 ```
 
 - `name`: letters, digits, `-` and `_`. Used in the summary and the report file name.
-- `settings.export_report`: `yes` (default), `no`, or `failure_only` to write a report only when the pipeline fails.
+- `settings.export_report`: `failure_only` (default) writes a report only when the pipeline fails; `yes` writes one for every run; `no` never writes one.
 - `steps`: run from top to bottom.
 - `id`: unique within the pipeline.
 - `script`: a `.ps1` file, relative to the repository root.
@@ -87,7 +92,7 @@ The Claude Code hook turns any failure into exit code 2, which makes Claude keep
 
 ## Report
 
-Unless `export_report` says otherwise, each run writes a new file, `report/pipeline-report_<name>_<yyyyMMdd-HHmmss-fff>.json`, in local
+A run that writes a report (see `export_report`) creates a new file, `report/pipeline-report_<name>_<yyyyMMdd-HHmmss-fff>.json`, in local
 time. Old reports are kept; delete them by hand when you no longer need them. Step status is `passed`, `failed`,
 `skipped` (policy `skip`) or `not_run` (an earlier step stopped the pipeline).
 An invalid config writes no report.

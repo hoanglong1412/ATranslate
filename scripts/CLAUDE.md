@@ -25,5 +25,5 @@ There are no automated tests. Run both pipelines on clean code, then on a tempor
 badly formatted `.cs` file, and delete that file afterwards:
 
 ```powershell
-powershell -NoProfile -File scripts/lib/pipeline-runner.ps1 -Config scripts/pipeline/pre-commit.json
+powershell -NoProfile -File scripts/lib/pipeline-runner.ps1 -Config scripts/pipeline/git-pre-commit.json
 ```

@@ -35,6 +35,7 @@ Write comments in all files in English. `CLAUDE.local.md` is a personal file and
 ## Build checks
 
 - `.githooks/pre-commit` (every commit) and `.claude/settings.json` (before Claude Code ends a turn with uncommitted source changes) run PowerShell 5.1 pipelines that check the format, then build Debug and Release with no errors or warnings.
+- `.github/workflows/on-push.yml` runs the same checks on every push. `global.json` pins the .NET 8 SDK.
 - The first build sets `core.hooksPath`; to enable it without building, run `git config core.hooksPath .githooks`.
 - See `scripts/README.md` for the layout, the pipeline config and the exit codes, and `scripts/CLAUDE.md` before changing the scripts.
 
