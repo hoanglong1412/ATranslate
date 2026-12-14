@@ -28,4 +28,8 @@ dotnet run --project src/ATranslate   # build and launch the window
 dotnet build -c Release
 ```
 
-No tests or linters are configured yet. If you add a test project, add it to `ATranslate.sln` and run it with `dotnet test` (one test: `dotnet test --filter "FullyQualifiedName~TestName"`).
+Code style is defined in `.editorconfig` and checked during build (`Directory.Build.props`). Run `dotnet format` to fix it, or `dotnet format --verify-no-changes` to check only.
+
+Write comments in all files in English. `CLAUDE.local.md` is a personal file and is exempt.
+
+No tests are configured yet. If you add a test project, add it to `ATranslate.sln` and run it with `dotnet test` (one test: `dotnet test --filter "FullyQualifiedName~TestName"`).

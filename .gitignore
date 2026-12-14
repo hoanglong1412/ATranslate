@@ -483,6 +483,6 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# File cá nhân, không commit
+# Personal files, never committed
 *.local
 *.local.*
