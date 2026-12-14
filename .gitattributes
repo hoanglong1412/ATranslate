@@ -1,2 +1,6 @@
 # Let Git detect text files; check them out with CRLF
 * text=auto eol=crlf
+
+# Shell scripts and hooks must keep LF, or sh fails to run them
+*.sh text eol=lf
+.githooks/* text eol=lf

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Git pre-commit hook: abort the commit unless the build is clean.
+# Git treats any non-zero exit code as "abort"; see scripts/check-build.sh
+# for what each code means. Bypass once with: git commit --no-verify
+exec sh scripts/check-build.sh

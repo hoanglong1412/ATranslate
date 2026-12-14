@@ -32,4 +32,16 @@ Code style is defined in `.editorconfig` and checked during build (`Directory.Bu
 
 Write comments in all files in English. `CLAUDE.local.md` is a personal file and is exempt.
 
+## Build checks
+
+- `scripts/check-build.sh` builds Debug and Release and fails on any error or warning.
+- `.githooks/pre-commit` runs it before every commit. The first build sets `core.hooksPath`; to enable it without building, run `git config core.hooksPath .githooks`.
+- `.claude/settings.json` runs it through `scripts/claude-stop.sh` before Claude Code ends a turn with uncommitted source changes.
+
+## Exit codes and other magic numbers
+
+In all code and scripts, do not use bare numeric codes such as `1` or `2`. Declare them as named constants and comment what each one means. Where a named constant is not possible, comment the number where it is used.
+
+## Tests
+
 No tests are configured yet. If you add a test project, add it to `ATranslate.sln` and run it with `dotnet test` (one test: `dotnet test --filter "FullyQualifiedName~TestName"`).
