@@ -1,14 +1,4 @@
 #!/bin/sh
-# Git pre-commit hook: abort the commit when any step of the pipeline fails.
-# Git treats any non-zero exit code as "abort". Bypass once with:
-# git commit --no-verify
-#
-# Steps run from top to bottom. "stop" skips the steps below on failure,
-# "continue" runs them anyway. See scripts/lib/run-pipeline.sh.
-# The values come from scripts/lib/constants.sh.
-. scripts/lib/constants.sh || exit
-exec sh scripts/lib/run-pipeline.sh <<PIPELINE
-# on_failure  script
-$ON_FAILURE_STOP      scripts/checks/format.sh
-$ON_FAILURE_STOP      scripts/checks/build.sh
-PIPELINE
+# Git pre-commit hook. Git runs hooks with sh, so this only calls the PowerShell
+# script that holds the logic. Its exit code is passed back to Git.
+exec powershell.exe -NoProfile -File scripts/hooks/git-pre-commit.ps1

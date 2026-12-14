@@ -1,0 +1,15 @@
+// Pipeline config. Lines starting with // are comments; do not put comments
+// after a value. Field reference: scripts/README.md.
+//
+// settings.export_report : yes | no | failure_only   (default: yes)
+// steps[].on_failure     : stop | continue | skip | retry,<count>
+{
+  "name": "claude-stop",
+  "settings": {
+    "export_report": "yes"
+  },
+  "steps": [
+    { "id": "format", "script": "scripts/checks/format.ps1", "on_failure": "continue" },
+    { "id": "build", "script": "scripts/checks/build.ps1", "on_failure": "stop" }
+  ]
+}

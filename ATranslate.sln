@@ -124,22 +124,38 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".githooks", ".githooks", "{
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}"
+	ProjectSection(SolutionItems) = preProject
+		scripts\CLAUDE.md = scripts\CLAUDE.md
+		scripts\README.md = scripts\README.md
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "checks", "checks", "{A14F6B38-7D9C-4B51-83EA-5FB0812D4C96}"
 	ProjectSection(SolutionItems) = preProject
-		scripts\checks\build.sh = scripts\checks\build.sh
-		scripts\checks\format.sh = scripts\checks\format.sh
+		scripts\checks\build.ps1 = scripts\checks\build.ps1
+		scripts\checks\format.ps1 = scripts\checks\format.ps1
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "hooks", "hooks", "{B25A7C49-8EAD-4C62-94FB-60C1923E5DA7}"
 	ProjectSection(SolutionItems) = preProject
-		scripts\hooks\claude-stop.sh = scripts\hooks\claude-stop.sh
+		scripts\hooks\claude-stop.ps1 = scripts\hooks\claude-stop.ps1
+		scripts\hooks\git-pre-commit.ps1 = scripts\hooks\git-pre-commit.ps1
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{C36B8D5A-9FBE-4D73-A50C-71D2A34F6EB8}"
 	ProjectSection(SolutionItems) = preProject
-		scripts\lib\constants.sh = scripts\lib\constants.sh
-		scripts\lib\run-pipeline.sh = scripts\lib\run-pipeline.sh
+		scripts\lib\constants.ps1 = scripts\lib\constants.ps1
+		scripts\lib\pipeline-runner.ps1 = scripts\lib\pipeline-runner.ps1
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pipeline", "pipeline", "{D47C9E6B-A0CF-4E84-B61D-82E3B4507FC9}"
+	ProjectSection(SolutionItems) = preProject
+		scripts\pipeline\claude-stop.json = scripts\pipeline\claude-stop.json
+		scripts\pipeline\pre-commit.json = scripts\pipeline\pre-commit.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "report", "report", "{E58DAF7C-B1D0-4F95-872E-93F4C5618AD0}"
+	ProjectSection(SolutionItems) = preProject
+		scripts\report\.gitkeep = scripts\report\.gitkeep
 	EndProjectSection
 EndProject
 Global
@@ -163,6 +179,8 @@ Global
 		{A14F6B38-7D9C-4B51-83EA-5FB0812D4C96} = {9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}
 		{B25A7C49-8EAD-4C62-94FB-60C1923E5DA7} = {9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}
 		{C36B8D5A-9FBE-4D73-A50C-71D2A34F6EB8} = {9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}
+		{D47C9E6B-A0CF-4E84-B61D-82E3B4507FC9} = {9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}
+		{E58DAF7C-B1D0-4F95-872E-93F4C5618AD0} = {9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}
 		{8C2D4E16-5B7A-4F39-A1C8-3D9E6F0B2A74} = {6B1F2C84-3A57-4E0D-9C1B-7D2E5A8F4B19}
 		{9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85} = {6B1F2C84-3A57-4E0D-9C1B-7D2E5A8F4B19}
 		{F6510A20-EBA0-7BB3-392B-E10C7E27FCE4} = {6B1F2C84-3A57-4E0D-9C1B-7D2E5A8F4B19}

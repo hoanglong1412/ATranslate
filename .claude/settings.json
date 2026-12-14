@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/hooks/claude-stop.sh\"",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/scripts/hooks/claude-stop.ps1\"",
             "timeout": 300
           }
         ]

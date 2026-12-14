@@ -34,15 +34,13 @@ Write comments in all files in English. `CLAUDE.local.md` is a personal file and
 
 ## Build checks
 
-- Each check is its own script: `scripts/checks/format.sh` (`dotnet format --verify-no-changes`) and `scripts/checks/build.sh` (Debug and Release with no errors or warnings).
-- `scripts/lib/run-pipeline.sh` runs a list of them. Each hook declares its own list, one `<stop|continue> <script>` per line, in run order.
-- `.githooks/pre-commit` runs its pipeline before every commit. The first build sets `core.hooksPath`; to enable it without building, run `git config core.hooksPath .githooks`.
-- `.claude/settings.json` runs `scripts/hooks/claude-stop.sh`, which runs its pipeline before Claude Code ends a turn with uncommitted source changes.
-- To add a check, write `scripts/checks/<name>.sh` and add a line to each pipeline that needs it.
+- `.githooks/pre-commit` (every commit) and `.claude/settings.json` (before Claude Code ends a turn with uncommitted source changes) run PowerShell 5.1 pipelines that check the format, then build Debug and Release with no errors or warnings.
+- The first build sets `core.hooksPath`; to enable it without building, run `git config core.hooksPath .githooks`.
+- See `scripts/README.md` for the layout, the pipeline config and the exit codes, and `scripts/CLAUDE.md` before changing the scripts.
 
 ## Exit codes and other magic numbers
 
-In all code and scripts, do not use bare numeric codes such as `1` or `2`. Declare them as named constants and comment what each one means. Where a named constant is not possible, comment the number where it is used. Shell constants shared by the scripts live in `scripts/lib/constants.sh`.
+In all code and scripts, do not use bare numeric codes such as `1` or `2`. Declare them as named constants and comment what each one means. Where a named constant is not possible, comment the number where it is used. Constants shared by the scripts live in `scripts/lib/constants.ps1`.
 
 ## Tests
 
