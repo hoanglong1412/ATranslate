@@ -1,0 +1,34 @@
+[
+  {
+    "id": "google",
+    "name": "Google Translate",
+    "icon": "IconGoogle",
+    "class_handle": "GoogleTranslateEngine",
+    "enabled": true,
+    "options": {
+      "url": "https://clients5.google.com/translate_a/t",
+      "client": "dict-chrome-ex"
+    }
+  },
+  {
+    "id": "gpt",
+    "name": "GPT",
+    "icon": "IconGpt",
+    "class_handle": "GptEngine",
+    "enabled": false
+  },
+  {
+    "id": "local-ai",
+    "name": "Local AI",
+    "icon": "IconLocalAi",
+    "class_handle": "LocalAiEngine",
+    "enabled": false
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "icon": "IconGemini",
+    "class_handle": "GeminiEngine",
+    "enabled": false
+  }
+]

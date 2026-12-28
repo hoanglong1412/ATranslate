@@ -1,0 +1,140 @@
+﻿<Window x:Class="ATranslate.Views.PopupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="clr-namespace:ATranslate.Services"
+        xmlns:vm="clr-namespace:ATranslate.ViewModels"
+        Title="ATranslate" Width="420" Height="540"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        Topmost="{Binding IsPinned}">
+    <Window.Resources>
+        <s:IconConverter x:Key="Icon" />
+        <BooleanToVisibilityConverter x:Key="Visible" />
+    </Window.Resources>
+    <Border Background="{DynamicResource WindowBackground}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1">
+        <Grid Margin="12,6,12,12" TextElement.Foreground="{DynamicResource TextBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="12" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <DockPanel x:Name="TitleBar" Background="Transparent" Margin="0,0,0,6">
+                <Button x:Name="CloseButton" DockPanel.Dock="Right" Style="{StaticResource IconButton}" ToolTip="{s:Str Close}"
+                        AutomationProperties.AutomationId="CloseButton" AutomationProperties.Name="{s:Str Close}">
+                    <Path Data="{StaticResource IconClose}" Fill="{DynamicResource TextBrush}" Stretch="Uniform" Width="11" Height="11" />
+                </Button>
+                <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding HeaderButtons}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:HeaderButton}">
+                            <Button Style="{StaticResource IconButton}" Command="{Binding Command}" ToolTip="{Binding ToolTip}"
+                                    AutomationProperties.AutomationId="{Binding Id}" AutomationProperties.Name="{Binding ToolTip}">
+                                <Path Data="{Binding IconKey, Converter={StaticResource Icon}}" Stretch="Uniform" Width="14" Height="14">
+                                    <Path.Style>
+                                        <Style TargetType="Path">
+                                            <Setter Property="Fill" Value="{DynamicResource SubtleTextBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsOn}" Value="True">
+                                                    <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Path.Style>
+                                </Path>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{s:Str AppName}" FontWeight="SemiBold" FontSize="14" />
+                    <TextBlock Text="{Binding StateText}" Margin="8,1,0,0" Foreground="{DynamicResource SubtleTextBrush}"
+                               AutomationProperties.AutomationId="StateText" />
+                </StackPanel>
+            </DockPanel>
+
+            <Border Grid.Row="1" Margin="0,0,0,6" Padding="8,6" CornerRadius="4" BorderThickness="1"
+                    Background="{DynamicResource ErrorBackground}" BorderBrush="{DynamicResource ErrorBorderBrush}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ErrorMessage}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" Foreground="{DynamicResource ErrorTextBrush}"
+                           AutomationProperties.AutomationId="ErrorText" />
+            </Border>
+
+            <Grid Grid.Row="2">
+                <TextBox x:Name="InputBox" Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                         AutomationProperties.AutomationId="InputBox" />
+                <TextBlock Text="{s:Str InputPlaceholder}" Margin="10,7" IsHitTestVisible="False" FontSize="14"
+                           Foreground="{DynamicResource SubtleTextBrush}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding InputText}" Value="">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+
+            <Grid Grid.Row="3" Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox ItemsSource="{Binding SourceLanguages}" SelectedValue="{Binding SourceLanguage}"
+                          SelectedValuePath="Code" DisplayMemberPath="Name" ToolTip="{s:Str SourceLanguage}"
+                          AutomationProperties.AutomationId="SourceCombo" />
+                <TextBlock Grid.Column="1" Text="→" Margin="6,0" VerticalAlignment="Center" />
+                <ComboBox Grid.Column="2" ItemsSource="{Binding TargetLanguages}" SelectedValue="{Binding TargetLanguage}"
+                          SelectedValuePath="Code" DisplayMemberPath="Name" ToolTip="{s:Str TargetLanguage}"
+                          AutomationProperties.AutomationId="TargetCombo" />
+                <Button Grid.Column="3" Margin="8,0,0,0" Height="30" Content="{s:Str Translate}" Command="{Binding TranslateCommand}"
+                        Background="{DynamicResource AccentBrush}" Foreground="{DynamicResource AccentTextBrush}"
+                        AutomationProperties.AutomationId="TranslateButton" />
+            </Grid>
+
+            <ProgressBar Grid.Row="4" Height="3" VerticalAlignment="Center" IsIndeterminate="True" BorderThickness="0"
+                         Background="Transparent" Foreground="{DynamicResource AccentBrush}"
+                         Visibility="{Binding IsBusy, Converter={StaticResource Visible}}"
+                         AutomationProperties.AutomationId="Progress" />
+
+            <Grid Grid.Row="5">
+                <TextBox Text="{Binding OutputText, UpdateSourceTrigger=PropertyChanged}"
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                         AutomationProperties.AutomationId="OutputBox" />
+                <TextBlock Text="{s:Str OutputPlaceholder}" Margin="10,7" IsHitTestVisible="False" FontSize="14"
+                           Foreground="{DynamicResource SubtleTextBrush}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding OutputText}" Value="">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

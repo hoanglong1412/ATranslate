@@ -1,0 +1,71 @@
+name: test
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # WPF and the end-to-end tests need a Windows desktop.
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      ATRANSLATE_SHOTS: ${{ github.workspace }}\TestResults\pictures
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Install the English OCR recognizer
+        shell: powershell
+        continue-on-error: true
+        run: Add-WindowsCapability -Online -Name 'Language.OCR~~~en-US~0.0.1.0'
+
+      - name: Unit tests
+        shell: powershell
+        run: powershell -NoProfile -File scripts/checks/test.unit.ps1
+
+      - name: Integration tests
+        if: always()
+        shell: powershell
+        run: powershell -NoProfile -File scripts/checks/test.integration.ps1
+
+      # -Live also calls the real Google Translate, which may refuse requests from data centres.
+      - name: End-to-end tests
+        if: always()
+        shell: powershell
+        run: powershell -NoProfile -File scripts/checks/test.e2e.ps1 -Live
+
+      - name: Report results
+        if: always()
+        shell: powershell
+        run: powershell -NoProfile -File scripts/ci-report.ps1 -Results
+
+      # A step can publish at most 10 annotations of one kind.
+      - name: Report pictures of the dark theme
+        if: always()
+        shell: powershell
+        run: powershell -NoProfile -File scripts/ci-report.ps1 -Pictures "dark-empty,dark-translated,dark-error,dark-busy,dark-inactive,dark-settings,icons"
+
+      - name: Report pictures of the light theme
+        if: always()
+        shell: powershell
+        run: powershell -NoProfile -File scripts/ci-report.ps1 -Pictures "light-translated,light-empty,light-settings"
+
+      - name: Publish the app
+        shell: powershell
+        run: dotnet publish src/ATranslate.Presentation/ATranslate.Presentation.csproj -c Release -r win-x64 --self-contained false -o publish
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ATranslate-win-x64
+          path: publish
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results
+          path: TestResults
