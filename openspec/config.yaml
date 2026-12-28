@@ -9,12 +9,52 @@ context: |
   The English file is what OpenSpec reads. Keep both in sync.
   Keep headings, IDs, checkboxes, file paths and code identifiers unchanged.
 
+  Scale the artifacts to the change. Small changes get short artifacts.
+  One change covers one logical unit of work. If the intent changes, suggest a new change.
+
+rules:
+  proposal:
+    - State what is out of scope.
+    - List open questions instead of guessing the answers.
+    - Under Capabilities, name every capability with a two-digit ID prefix in the form C01-kebab-name, for example c01-translate-selection.
+    - IDs are global to the project, not per change. Before assigning a new one, find the highest ID in openspec/specs/ and in all active and archived changes, then use the next number.
+    - Never renumber or reuse an ID. Under Modified Capabilities, use the exact existing folder name.
+    - If an existing capability has no ID, keep its current name and mention it to the reviewer. Do not rename it on your own.
+  specs:
+    - Describe behavior visible from outside, not implementation details.
+    - Give every requirement at least one scenario, and cover failure cases where they apply.
+    - For a bug fix, describe the expected behavior and the behavior that must not change.
+    - Use the full capability name from the proposal, including its ID, as the spec folder name, for example specs/c01-translate-selection/spec.md.
+  design:
+    - For each major decision, give the reason and at least one rejected alternative.
+    - List risks and how each one will be checked.
+    - If feasibility is uncertain, propose a small spike and record its result before finalizing the design.
+    - Do not repeat requirements from specs or include detailed code.
+    - For small changes that follow an existing pattern, keep it to a few lines.
+  tasks:
+    - Slice tasks vertically. Each numbered group delivers one thin end-to-end behavior that can be run and checked on its own.
+    - Do not group tasks by layer, such as all UI first, then all services, then all tests.
+    - Make the first slice the thinnest path that works end to end, then add failure cases and refinements as later slices.
+    - Name each group after the behavior it delivers and the spec scenarios it covers.
+    - Order slices by risk first, then by user value. Leave the code working after every slice.
+    - Add a separate setup group only for work that several slices need, and keep it minimal.
+    - Give each task a test, command or manual check that proves it is done.
+    - Cover every spec scenario with at least one test or manual check, inside the slice that delivers it.
+    - For testable behavior, put the failing test before the implementation.
+    - End each group with an end-to-end check of that slice.
+
 operations:
   apply:
     guidance:
       - Before implementing, compare each .vn.md file with its English file. If the reviewer changed the Vietnamese one, update the English file first and report what changed.
+      - If open questions remain that affect the work, stop and ask the reviewer.
+      - Work on one slice at a time, and one task at a time within it. Run each task's check before starting the next.
+      - After each slice, run its end-to-end check, report the result, and stop for the reviewer before starting the next slice.
+      - Check off a task only after its check passes, and show the command and its result. For a manual check, ask the reviewer to confirm.
+      - If the spec or design turns out to be wrong, stop, update the artifact and its Vietnamese copy, and report the change before continuing.
       - When you check off a task, check it off in tasks.vn.md too.
   archive:
     guidance:
       - Before archiving, confirm the English files include every edit made in the .vn.md files.
+      - Before archiving, check the implementation against every spec scenario and design decision, and run the full test suite. Report any gap and ask before continuing.
       - After archiving, move openspec/changes.vn/<name>/ to openspec/changes.vn/archive/ using the same dated folder name.
