@@ -12,6 +12,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		.gitignore = .gitignore
 		CLAUDE.local.md = CLAUDE.local.md
 		CLAUDE.md = CLAUDE.md
+		DECISION.local.md = DECISION.local.md
 		Directory.Build.props = Directory.Build.props
 		global.json = global.json
 		README.md = README.md
@@ -168,6 +169,87 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{
 		.github\workflows\on-push.yml = .github\workflows\on-push.yml
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "add-hotkey-translate", "add-hotkey-translate", "{5B0E7C21-9D44-4F6A-B1E3-2C8A6D91F407}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\add-hotkey-translate\.openspec.yaml = openspec\changes\add-hotkey-translate\.openspec.yaml
+		openspec\changes\add-hotkey-translate\proposal.md = openspec\changes\add-hotkey-translate\proposal.md
+		openspec\changes\add-hotkey-translate\design.md = openspec\changes\add-hotkey-translate\design.md
+		openspec\changes\add-hotkey-translate\tasks.md = openspec\changes\add-hotkey-translate\tasks.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "changes.vn", "changes.vn", "{6C1F8D32-AE55-4A7B-82F4-3D9B7EA20518}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "add-hotkey-translate", "add-hotkey-translate", "{7D209E43-BF66-4B8C-9305-4EAC8FB31629}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\add-hotkey-translate\proposal.vn.md = openspec\changes.vn\add-hotkey-translate\proposal.vn.md
+		openspec\changes.vn\add-hotkey-translate\design.vn.md = openspec\changes.vn\add-hotkey-translate\design.vn.md
+		openspec\changes.vn\add-hotkey-translate\tasks.vn.md = openspec\changes.vn\add-hotkey-translate\tasks.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "specs", "specs", "{8E31AF54-C077-4C9D-A416-5FBD90C4273A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c01-ui", "c01-ui", "{9F42B065-D188-4DAE-B527-60CEA1D5384B}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\add-hotkey-translate\specs\c01-ui\spec.md = openspec\changes\add-hotkey-translate\specs\c01-ui\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "specs", "specs", "{A053C176-E299-4EBF-8638-71DFB2E6495C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c01-ui", "c01-ui", "{B164D287-F3AA-40C0-9749-82E0C3F75A6D}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\add-hotkey-translate\specs\c01-ui\spec.vn.md = openspec\changes.vn\add-hotkey-translate\specs\c01-ui\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c02-hotkey-activation", "c02-hotkey-activation", "{C275E398-04BB-41D1-A85A-93F1D4086B7E}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\add-hotkey-translate\specs\c02-hotkey-activation\spec.md = openspec\changes\add-hotkey-translate\specs\c02-hotkey-activation\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c02-hotkey-activation", "c02-hotkey-activation", "{D386F4A9-15CC-42E2-B96B-A402E5197C8F}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\add-hotkey-translate\specs\c02-hotkey-activation\spec.vn.md = openspec\changes.vn\add-hotkey-translate\specs\c02-hotkey-activation\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c03-selection-capture", "c03-selection-capture", "{E497A5BA-26DD-43D2-8A7C-B513F6208D90}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\add-hotkey-translate\specs\c03-selection-capture\spec.md = openspec\changes\add-hotkey-translate\specs\c03-selection-capture\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c03-selection-capture", "c03-selection-capture", "{F5A8B6CB-37EE-44E3-9B8D-C62407319EA1}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\add-hotkey-translate\specs\c03-selection-capture\spec.vn.md = openspec\changes.vn\add-hotkey-translate\specs\c03-selection-capture\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c04-screen-ocr", "c04-screen-ocr", "{16B9C7DC-48FF-45F4-AC9E-D73518420AB2}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\add-hotkey-translate\specs\c04-screen-ocr\spec.md = openspec\changes\add-hotkey-translate\specs\c04-screen-ocr\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c04-screen-ocr", "c04-screen-ocr", "{27CAD8ED-5900-4605-BDAF-E84629531BC3}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\add-hotkey-translate\specs\c04-screen-ocr\spec.vn.md = openspec\changes.vn\add-hotkey-translate\specs\c04-screen-ocr\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c05-translation", "c05-translation", "{38DBE9FE-6A11-4716-9EC0-F9573A642CD4}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\add-hotkey-translate\specs\c05-translation\spec.md = openspec\changes\add-hotkey-translate\specs\c05-translation\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c05-translation", "c05-translation", "{49ECFA0F-7B22-4827-AFD1-0A684B753DE5}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\add-hotkey-translate\specs\c05-translation\spec.vn.md = openspec\changes.vn\add-hotkey-translate\specs\c05-translation\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c06-settings", "c06-settings", "{5ADE0B1C-8C33-4938-B0E2-1B795C864EF6}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\add-hotkey-translate\specs\c06-settings\spec.md = openspec\changes\add-hotkey-translate\specs\c06-settings\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c06-settings", "c06-settings", "{6BEF1C2D-9D44-4A49-81F3-2C8A6D975F07}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\add-hotkey-translate\specs\c06-settings\spec.vn.md = openspec\changes.vn\add-hotkey-translate\specs\c06-settings\spec.vn.md
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -215,5 +297,22 @@ Global
 		{0D659007-C537-7042-46E9-8F16691410A2} = {B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC}
 		{2F6C69E2-5701-8411-EF1A-530B204C4D0A} = {0D659007-C537-7042-46E9-8F16691410A2}
 		{35AD747E-D8F9-678F-54BC-8A4E954C7157} = {B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC}
+		{5B0E7C21-9D44-4F6A-B1E3-2C8A6D91F407} = {0D659007-C537-7042-46E9-8F16691410A2}
+		{6C1F8D32-AE55-4A7B-82F4-3D9B7EA20518} = {B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC}
+		{7D209E43-BF66-4B8C-9305-4EAC8FB31629} = {6C1F8D32-AE55-4A7B-82F4-3D9B7EA20518}
+		{8E31AF54-C077-4C9D-A416-5FBD90C4273A} = {5B0E7C21-9D44-4F6A-B1E3-2C8A6D91F407}
+		{9F42B065-D188-4DAE-B527-60CEA1D5384B} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{A053C176-E299-4EBF-8638-71DFB2E6495C} = {7D209E43-BF66-4B8C-9305-4EAC8FB31629}
+		{B164D287-F3AA-40C0-9749-82E0C3F75A6D} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{C275E398-04BB-41D1-A85A-93F1D4086B7E} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{D386F4A9-15CC-42E2-B96B-A402E5197C8F} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{E497A5BA-26DD-43D2-8A7C-B513F6208D90} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{F5A8B6CB-37EE-44E3-9B8D-C62407319EA1} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{16B9C7DC-48FF-45F4-AC9E-D73518420AB2} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{27CAD8ED-5900-4605-BDAF-E84629531BC3} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{38DBE9FE-6A11-4716-9EC0-F9573A642CD4} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{49ECFA0F-7B22-4827-AFD1-0A684B753DE5} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{5ADE0B1C-8C33-4938-B0E2-1B795C864EF6} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{6BEF1C2D-9D44-4A49-81F3-2C8A6D975F07} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
 	EndGlobalSection
 EndGlobal
