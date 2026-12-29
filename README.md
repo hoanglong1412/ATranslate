@@ -8,6 +8,8 @@ A Windows tray app that translates text with a hotkey.
 | Alt+S | Drag a screen region, read it with OCR and translate it |
 | Alt+Q | Turn the app on or off |
 
+Alt+S cannot capture an open menu, because Alt closes it. Choose a Ctrl+Shift hotkey in settings if you need that.
+
 You can also type into the popup and press Translate. Hotkeys can be changed in settings. The default direction is English to Vietnamese.
 
 ## Run
