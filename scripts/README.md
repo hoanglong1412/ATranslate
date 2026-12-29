@@ -1,7 +1,7 @@
 # Check scripts
 
 Format and build checks that run before a Git commit, before Claude Code ends a turn, and on every
-push to GitHub.
+push to GitHub, and test scripts that run on demand.
 Written for Windows PowerShell 5.1, which ships with Windows.
 
 ## Layout
@@ -36,6 +36,23 @@ If PowerShell refuses to run the scripts because of the execution policy:
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
+
+## Stopping the running app
+
+The `git-pre-commit` and `claude-stop` pipelines run `checks/stop-app.ps1` before the build. It stops
+`ATranslate.exe` when it was started from this repository, because a running app locks the files the
+build writes. The app is not restarted. An app running elsewhere, or as administrator, is left alone.
+
+## Test scripts
+
+Not part of any hook pipeline; run them on demand. CI does not run them.
+
+| Script | Runs |
+|---|---|
+| `checks/test.unit.ps1` | Unit tests |
+| `checks/test.integration.ps1` | Integration tests |
+| `checks/test.e2e.ps1` | End-to-end tests against the built app. They take over keyboard, mouse and clipboard. `-Live` also calls Google Translate |
+| `ci-report.ps1` | Publishes test results and screenshots as GitHub Actions annotations. No workflow calls it now |
 
 ## Run a pipeline by hand
 
@@ -87,6 +104,7 @@ Defined in `lib/constants.ps1`. The runner returns the code of the first failed 
 | 3 | `SetupError` | A check could not run |
 | 4 | `FormatError` | The code does not match `.editorconfig` |
 | 5 | `PipelineError` | The pipeline config is missing or invalid |
+| 6 | `TestError` | At least one test failed |
 
 The Claude Code hook turns any failure into exit code 2, which makes Claude keep working.
 

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>ATranslate</value></data>
+  <data name="StateActive" xml:space="preserve"><value>Active</value></data>
+  <data name="StateInactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Translate" xml:space="preserve"><value>Translate</value></data>
+  <data name="InputPlaceholder" xml:space="preserve"><value>Type or paste text to translate</value></data>
+  <data name="OutputPlaceholder" xml:space="preserve"><value>Translation</value></data>
+  <data name="SourceLanguage" xml:space="preserve"><value>Source language</value></data>
+  <data name="TargetLanguage" xml:space="preserve"><value>Target language</value></data>
+  <data name="AutoDetect" xml:space="preserve"><value>Auto-detect</value></data>
+  <data name="Pin" xml:space="preserve"><value>Keep on top</value></data>
+  <data name="Theme" xml:space="preserve"><value>Switch theme</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="SettingsEngine" xml:space="preserve"><value>Translation engine</value></data>
+  <data name="EngineUnavailable" xml:space="preserve"><value>Not available yet</value></data>
+  <data name="SettingsHotkeys" xml:space="preserve"><value>Hotkeys</value></data>
+  <data name="RestoreDefaults" xml:space="preserve"><value>Restore default hotkeys</value></data>
+  <data name="HotkeyToggle" xml:space="preserve"><value>Turn on or off</value></data>
+  <data name="HotkeySelection" xml:space="preserve"><value>Translate selection</value></data>
+  <data name="HotkeyRegion" xml:space="preserve"><value>Translate screen region</value></data>
+  <data name="HotkeyWaiting" xml:space="preserve"><value>Press the new keys (Esc to cancel)</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>A hotkey must include Ctrl, Alt or Win.</value></data>
+  <data name="HotkeyInUse" xml:space="preserve"><value>{0} is already used by "{1}".</value></data>
+  <data name="TrayShow" xml:space="preserve"><value>Show</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="NotificationHotkeyFailed" xml:space="preserve"><value>Could not register: {0}. Another app may be using it.</value></data>
+  <data name="ErrorServiceUnreachable" xml:space="preserve"><value>The translation service cannot be reached.</value></data>
+  <data name="ErrorTimeout" xml:space="preserve"><value>The request timed out.</value></data>
+  <data name="ErrorRefused" xml:space="preserve"><value>Google refused the request. Try again later.</value></data>
+  <data name="ErrorInvalidResponse" xml:space="preserve"><value>The translation service sent an answer that could not be read.</value></data>
+  <data name="ErrorTextTooLong" xml:space="preserve"><value>The text is longer than the limit of {0} characters.</value></data>
+  <data name="ErrorNoSelectedText" xml:space="preserve"><value>No selected text was found.</value></data>
+  <data name="ErrorSourceAppIsAdministrator" xml:space="preserve"><value>That app runs as administrator. Exit ATranslate and start it again as administrator.</value></data>
+  <data name="ErrorSelectionUnreadable" xml:space="preserve"><value>The selected text could not be read.</value></data>
+  <data name="ErrorOcrRecognizerMissing" xml:space="preserve"><value>Install the English language pack in Windows to read text from the screen.</value></data>
+  <data name="ErrorNoTextRecognized" xml:space="preserve"><value>No text was recognized.</value></data>
+  <data name="ErrorScreenCaptureFailed" xml:space="preserve"><value>The screen could not be captured.</value></data>
+  <data name="ErrorTextRecognitionFailed" xml:space="preserve"><value>Windows could not read the text in the picture.</value></data>
+</root>

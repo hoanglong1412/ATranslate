@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.34928.147
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATranslate", "src\ATranslate\ATranslate.csproj", "{830DF023-1C55-417D-B702-97B79C3FF05E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ATranslate.Presentation", "src\ATranslate.Presentation\ATranslate.Presentation.csproj", "{830DF023-1C55-417D-B702-97B79C3FF05E}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{6B1F2C84-3A57-4E0D-9C1B-7D2E5A8F4B19}"
 	ProjectSection(SolutionItems) = preProject
@@ -12,6 +12,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		.gitignore = .gitignore
 		CLAUDE.local.md = CLAUDE.local.md
 		CLAUDE.md = CLAUDE.md
+		DECISION.local.md = DECISION.local.md
 		Directory.Build.props = Directory.Build.props
 		global.json = global.json
 		README.md = README.md
@@ -127,6 +128,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}"
 	ProjectSection(SolutionItems) = preProject
 		scripts\CLAUDE.md = scripts\CLAUDE.md
+		scripts\ci-report.ps1 = scripts\ci-report.ps1
 		scripts\README.md = scripts\README.md
 	EndProjectSection
 EndProject
@@ -134,6 +136,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "checks", "checks", "{A14F6B
 	ProjectSection(SolutionItems) = preProject
 		scripts\checks\build.ps1 = scripts\checks\build.ps1
 		scripts\checks\format.ps1 = scripts\checks\format.ps1
+		scripts\checks\stop-app.ps1 = scripts\checks\stop-app.ps1
+		scripts\checks\test.e2e.ps1 = scripts\checks\test.e2e.ps1
+		scripts\checks\test.integration.ps1 = scripts\checks\test.integration.ps1
+		scripts\checks\test.unit.ps1 = scripts\checks\test.unit.ps1
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "hooks", "hooks", "{B25A7C49-8EAD-4C62-94FB-60C1923E5DA7}"
@@ -168,6 +174,137 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{
 		.github\workflows\on-push.yml = .github\workflows\on-push.yml
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2026-12-30-add-hotkey-translate", "2026-12-30-add-hotkey-translate", "{5B0E7C21-9D44-4F6A-B1E3-2C8A6D91F407}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\.openspec.yaml = openspec\changes\archive\2026-12-30-add-hotkey-translate\.openspec.yaml
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\proposal.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\proposal.md
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\design.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\design.md
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\tasks.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\tasks.md
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\decisions.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\decisions.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "changes.vn", "changes.vn", "{6C1F8D32-AE55-4A7B-82F4-3D9B7EA20518}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2026-12-30-add-hotkey-translate", "2026-12-30-add-hotkey-translate", "{7D209E43-BF66-4B8C-9305-4EAC8FB31629}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\proposal.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\proposal.vn.md
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\design.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\design.vn.md
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\tasks.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\tasks.vn.md
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\decisions.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\decisions.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "specs", "specs", "{8E31AF54-C077-4C9D-A416-5FBD90C4273A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c01-ui", "c01-ui", "{9F42B065-D188-4DAE-B527-60CEA1D5384B}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c01-ui\spec.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c01-ui\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "specs", "specs", "{A053C176-E299-4EBF-8638-71DFB2E6495C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c01-ui", "c01-ui", "{B164D287-F3AA-40C0-9749-82E0C3F75A6D}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c01-ui\spec.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c01-ui\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c02-hotkey-activation", "c02-hotkey-activation", "{C275E398-04BB-41D1-A85A-93F1D4086B7E}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c02-hotkey-activation\spec.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c02-hotkey-activation\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c02-hotkey-activation", "c02-hotkey-activation", "{D386F4A9-15CC-42E2-B96B-A402E5197C8F}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c02-hotkey-activation\spec.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c02-hotkey-activation\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c03-selection-capture", "c03-selection-capture", "{E497A5BA-26DD-43D2-8A7C-B513F6208D90}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c03-selection-capture\spec.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c03-selection-capture\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c03-selection-capture", "c03-selection-capture", "{F5A8B6CB-37EE-44E3-9B8D-C62407319EA1}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c03-selection-capture\spec.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c03-selection-capture\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c04-screen-ocr", "c04-screen-ocr", "{16B9C7DC-48FF-45F4-AC9E-D73518420AB2}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c04-screen-ocr\spec.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c04-screen-ocr\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c04-screen-ocr", "c04-screen-ocr", "{27CAD8ED-5900-4605-BDAF-E84629531BC3}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c04-screen-ocr\spec.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c04-screen-ocr\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c05-translation", "c05-translation", "{38DBE9FE-6A11-4716-9EC0-F9573A642CD4}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c05-translation\spec.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c05-translation\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c05-translation", "c05-translation", "{49ECFA0F-7B22-4827-AFD1-0A684B753DE5}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c05-translation\spec.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c05-translation\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c06-settings", "c06-settings", "{5ADE0B1C-8C33-4938-B0E2-1B795C864EF6}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c06-settings\spec.md = openspec\changes\archive\2026-12-30-add-hotkey-translate\specs\c06-settings\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c06-settings", "c06-settings", "{6BEF1C2D-9D44-4A49-81F3-2C8A6D975F07}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c06-settings\spec.vn.md = openspec\changes.vn\archive\2026-12-30-add-hotkey-translate\specs\c06-settings\spec.vn.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{7970859A-43CD-4EB6-8226-11F8A27EE712}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATranslate.Domain", "src\ATranslate.Domain\ATranslate.Domain.csproj", "{5245C355-7491-4C0B-98BD-3B0F74C1F346}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATranslate.Application", "src\ATranslate.Application\ATranslate.Application.csproj", "{21720594-CC81-4028-A904-9BA4B6C1473E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATranslate.Infrastructure", "src\ATranslate.Infrastructure\ATranslate.Infrastructure.csproj", "{DEC097EE-4F11-4903-B2DD-29F4D86CA98E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{44DE9DE0-5152-4F82-9FA3-84F236EE4AEA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATranslate.UnitTests", "tests\ATranslate.UnitTests\ATranslate.UnitTests.csproj", "{04B84689-8647-42E7-8904-3E9FDADAADC8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATranslate.IntegrationTests", "tests\ATranslate.IntegrationTests\ATranslate.IntegrationTests.csproj", "{C6BFE1FF-C084-44EF-A7BC-564B3810E42D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATranslate.E2ETests", "tests\ATranslate.E2ETests\ATranslate.E2ETests.csproj", "{5D229D47-5446-4B9D-91EF-BE67BA9794DD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "archive", "archive", "{F0E5F28C-F83B-4D22-B2BC-907C1971458E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c01-ui", "c01-ui", "{515C5B79-07BA-4075-B2C8-73B7B00C7E21}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\specs\c01-ui\spec.md = openspec\specs\c01-ui\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c02-hotkey-activation", "c02-hotkey-activation", "{CA4C2AC7-943B-4237-AFEB-C65BB47484DB}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\specs\c02-hotkey-activation\spec.md = openspec\specs\c02-hotkey-activation\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c03-selection-capture", "c03-selection-capture", "{1791ABF4-8FA1-4100-8365-EB009A3CCF54}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\specs\c03-selection-capture\spec.md = openspec\specs\c03-selection-capture\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c04-screen-ocr", "c04-screen-ocr", "{4AA8A3B7-673C-4B3C-ABDC-5F8F66FDA516}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\specs\c04-screen-ocr\spec.md = openspec\specs\c04-screen-ocr\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c05-translation", "c05-translation", "{1A4A68E8-5A21-437D-BFE7-1FE22607692B}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\specs\c05-translation\spec.md = openspec\specs\c05-translation\spec.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c06-settings", "c06-settings", "{3C306C84-B05B-4DC3-8C2D-6938823BB121}"
+	ProjectSection(SolutionItems) = preProject
+		openspec\specs\c06-settings\spec.md = openspec\specs\c06-settings\spec.md
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -178,6 +315,30 @@ Global
 		{830DF023-1C55-417D-B702-97B79C3FF05E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{830DF023-1C55-417D-B702-97B79C3FF05E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{830DF023-1C55-417D-B702-97B79C3FF05E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5245C355-7491-4C0B-98BD-3B0F74C1F346}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5245C355-7491-4C0B-98BD-3B0F74C1F346}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5245C355-7491-4C0B-98BD-3B0F74C1F346}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5245C355-7491-4C0B-98BD-3B0F74C1F346}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21720594-CC81-4028-A904-9BA4B6C1473E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21720594-CC81-4028-A904-9BA4B6C1473E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21720594-CC81-4028-A904-9BA4B6C1473E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21720594-CC81-4028-A904-9BA4B6C1473E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DEC097EE-4F11-4903-B2DD-29F4D86CA98E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DEC097EE-4F11-4903-B2DD-29F4D86CA98E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DEC097EE-4F11-4903-B2DD-29F4D86CA98E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DEC097EE-4F11-4903-B2DD-29F4D86CA98E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{04B84689-8647-42E7-8904-3E9FDADAADC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04B84689-8647-42E7-8904-3E9FDADAADC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04B84689-8647-42E7-8904-3E9FDADAADC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04B84689-8647-42E7-8904-3E9FDADAADC8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C6BFE1FF-C084-44EF-A7BC-564B3810E42D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C6BFE1FF-C084-44EF-A7BC-564B3810E42D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C6BFE1FF-C084-44EF-A7BC-564B3810E42D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C6BFE1FF-C084-44EF-A7BC-564B3810E42D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5D229D47-5446-4B9D-91EF-BE67BA9794DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D229D47-5446-4B9D-91EF-BE67BA9794DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D229D47-5446-4B9D-91EF-BE67BA9794DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D229D47-5446-4B9D-91EF-BE67BA9794DD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -186,6 +347,13 @@ Global
 		SolutionGuid = {E5C984A0-8222-4D73-8607-8F495975019B}
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{F0E5F28C-F83B-4D22-B2BC-907C1971458E} = {6C1F8D32-AE55-4A7B-82F4-3D9B7EA20518}
+		{515C5B79-07BA-4075-B2C8-73B7B00C7E21} = {35AD747E-D8F9-678F-54BC-8A4E954C7157}
+		{CA4C2AC7-943B-4237-AFEB-C65BB47484DB} = {35AD747E-D8F9-678F-54BC-8A4E954C7157}
+		{1791ABF4-8FA1-4100-8365-EB009A3CCF54} = {35AD747E-D8F9-678F-54BC-8A4E954C7157}
+		{4AA8A3B7-673C-4B3C-ABDC-5F8F66FDA516} = {35AD747E-D8F9-678F-54BC-8A4E954C7157}
+		{1A4A68E8-5A21-437D-BFE7-1FE22607692B} = {35AD747E-D8F9-678F-54BC-8A4E954C7157}
+		{3C306C84-B05B-4DC3-8C2D-6938823BB121} = {35AD747E-D8F9-678F-54BC-8A4E954C7157}
 		{F69EB08D-C2E1-40A6-983F-A405D6729BE1} = {6B1F2C84-3A57-4E0D-9C1B-7D2E5A8F4B19}
 		{07AFC19E-D3F2-41B7-A940-B516E783ACF2} = {F69EB08D-C2E1-40A6-983F-A405D6729BE1}
 		{A14F6B38-7D9C-4B51-83EA-5FB0812D4C96} = {9D3E5F27-6C8B-4A40-B2D9-4EAF701C3B85}
@@ -215,5 +383,29 @@ Global
 		{0D659007-C537-7042-46E9-8F16691410A2} = {B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC}
 		{2F6C69E2-5701-8411-EF1A-530B204C4D0A} = {0D659007-C537-7042-46E9-8F16691410A2}
 		{35AD747E-D8F9-678F-54BC-8A4E954C7157} = {B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC}
+		{5B0E7C21-9D44-4F6A-B1E3-2C8A6D91F407} = {2F6C69E2-5701-8411-EF1A-530B204C4D0A}
+		{6C1F8D32-AE55-4A7B-82F4-3D9B7EA20518} = {B07F6B94-4BF1-4A14-AF9F-430C93EDE4BC}
+		{7D209E43-BF66-4B8C-9305-4EAC8FB31629} = {F0E5F28C-F83B-4D22-B2BC-907C1971458E}
+		{8E31AF54-C077-4C9D-A416-5FBD90C4273A} = {5B0E7C21-9D44-4F6A-B1E3-2C8A6D91F407}
+		{9F42B065-D188-4DAE-B527-60CEA1D5384B} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{A053C176-E299-4EBF-8638-71DFB2E6495C} = {7D209E43-BF66-4B8C-9305-4EAC8FB31629}
+		{B164D287-F3AA-40C0-9749-82E0C3F75A6D} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{C275E398-04BB-41D1-A85A-93F1D4086B7E} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{D386F4A9-15CC-42E2-B96B-A402E5197C8F} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{E497A5BA-26DD-43D2-8A7C-B513F6208D90} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{F5A8B6CB-37EE-44E3-9B8D-C62407319EA1} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{16B9C7DC-48FF-45F4-AC9E-D73518420AB2} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{27CAD8ED-5900-4605-BDAF-E84629531BC3} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{38DBE9FE-6A11-4716-9EC0-F9573A642CD4} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{49ECFA0F-7B22-4827-AFD1-0A684B753DE5} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{5ADE0B1C-8C33-4938-B0E2-1B795C864EF6} = {8E31AF54-C077-4C9D-A416-5FBD90C4273A}
+		{6BEF1C2D-9D44-4A49-81F3-2C8A6D975F07} = {A053C176-E299-4EBF-8638-71DFB2E6495C}
+		{5245C355-7491-4C0B-98BD-3B0F74C1F346} = {7970859A-43CD-4EB6-8226-11F8A27EE712}
+		{21720594-CC81-4028-A904-9BA4B6C1473E} = {7970859A-43CD-4EB6-8226-11F8A27EE712}
+		{DEC097EE-4F11-4903-B2DD-29F4D86CA98E} = {7970859A-43CD-4EB6-8226-11F8A27EE712}
+		{830DF023-1C55-417D-B702-97B79C3FF05E} = {7970859A-43CD-4EB6-8226-11F8A27EE712}
+		{04B84689-8647-42E7-8904-3E9FDADAADC8} = {44DE9DE0-5152-4F82-9FA3-84F236EE4AEA}
+		{C6BFE1FF-C084-44EF-A7BC-564B3810E42D} = {44DE9DE0-5152-4F82-9FA3-84F236EE4AEA}
+		{5D229D47-5446-4B9D-91EF-BE67BA9794DD} = {44DE9DE0-5152-4F82-9FA3-84F236EE4AEA}
 	EndGlobalSection
 EndGlobal

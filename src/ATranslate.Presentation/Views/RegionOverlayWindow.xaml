@@ -1,0 +1,13 @@
+﻿<Window x:Class="ATranslate.Views.RegionOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ATranslate region" AutomationProperties.AutomationId="RegionOverlay"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" Cursor="Cross">
+    <Grid x:Name="Surface">
+        <Image x:Name="Picture" Stretch="Fill" />
+        <Path x:Name="Shade" Fill="#66000000" />
+        <Canvas>
+            <Rectangle x:Name="Frame" Stroke="#2F81F7" StrokeThickness="2" Visibility="Collapsed" />
+        </Canvas>
+    </Grid>
+</Window>
