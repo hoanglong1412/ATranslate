@@ -71,15 +71,59 @@ public sealed class RegionTests : IDisposable
         Assert.Equal(expected, app.Input);
     }
 
+    [SkippableFact]
+    public void AnOpenMenuStaysInTheFrozenPicture()
+    {
+        Skip.IfNot(WindowsOcr.IsRecognizerInstalled, "The English OCR recognizer is not installed on this machine.");
+        using var app = new AppSession(_server.Url);
+        using var helper = new Helper(() => Helper.Picture());
+        var menu = helper.Run(form =>
+        {
+            var strip = new System.Windows.Forms.ContextMenuStrip
+            {
+                Font = new System.Drawing.Font("Segoe UI", 28),
+                ShowImageMargin = false,
+            };
+            strip.Items.Add("Open the window");
+            strip.Show(form, new System.Drawing.Point(60, 60));
+            return strip;
+        });
+        var area = helper.Run(_ => menu.Bounds);
+
+        Drag(app, area);
+
+        app.ExpectOutput(StubServer.Prefix + "Open the window");
+        helper.Run(_ => menu.Dispose());
+    }
+
+    [SkippableFact]
+    public void ThePopupIsNotInThePicture()
+    {
+        Skip.IfNot(WindowsOcr.IsRecognizerInstalled, "The English OCR recognizer is not installed on this machine.");
+        using var app = new AppSession(_server.Url);
+        var popup = app.Popup.BoundingRectangle;
+        using var picture = new Helper(() => Helper.Picture("Under the popup"));
+        picture.Run(f => f.Bounds = popup);
+        app.Click("PinButton");
+        AppSession.Until(() => app.Popup.Patterns.Window.Pattern.IsTopmost, "pinned");
+        app.Input = "popup words";
+
+        Drag(app, new System.Drawing.Rectangle(popup.Left + 10, popup.Top + 40, popup.Width - 20, popup.Height - 50));
+
+        app.ExpectOutput(StubServer.Prefix + "Under the popup");
+    }
+
     private static void Closed(AppSession app)
     {
         AppSession.Until(() => app.Window(Overlay) is null, "the overlay to close");
         AppSession.Until(() => app.Window("ATranslate") is not null, "the popup to return");
     }
 
-    private static void Drag(AppSession app, Helper picture)
+    private static void Drag(AppSession app, Helper picture) =>
+        Drag(app, picture.Run(f => f.RectangleToScreen(f.ClientRectangle)));
+
+    private static void Drag(AppSession app, System.Drawing.Rectangle area)
     {
-        var area = picture.Run(f => f.RectangleToScreen(f.ClientRectangle));
         AppSession.AltS();
         AppSession.Until(() => app.Window(Overlay) is not null, "the overlay");
         Thread.Sleep(500);
