@@ -10,6 +10,7 @@
   },
   "steps": [
     { "id": "format", "script": "scripts/checks/format.ps1", "on_failure": "stop" },
+    { "id": "stop-app", "script": "scripts/checks/stop-app.ps1", "on_failure": "continue" },
     { "id": "build", "script": "scripts/checks/build.ps1", "on_failure": "stop" }
   ]
 }

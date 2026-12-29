@@ -37,6 +37,12 @@ If PowerShell refuses to run the scripts because of the execution policy:
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
+## Stopping the running app
+
+The `git-pre-commit` and `claude-stop` pipelines run `checks/stop-app.ps1` before the build. It stops
+`ATranslate.exe` when it was started from this repository, because a running app locks the files the
+build writes. The app is not restarted. An app running elsewhere, or as administrator, is left alone.
+
 ## Test scripts
 
 Not part of any hook pipeline; run them on demand. `.github/workflows/test.yml` runs them on every push.

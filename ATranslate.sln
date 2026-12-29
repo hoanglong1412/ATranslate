@@ -136,6 +136,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "checks", "checks", "{A14F6B
 	ProjectSection(SolutionItems) = preProject
 		scripts\checks\build.ps1 = scripts\checks\build.ps1
 		scripts\checks\format.ps1 = scripts\checks\format.ps1
+		scripts\checks\stop-app.ps1 = scripts\checks\stop-app.ps1
 		scripts\checks\test.e2e.ps1 = scripts\checks\test.e2e.ps1
 		scripts\checks\test.integration.ps1 = scripts\checks\test.integration.ps1
 		scripts\checks\test.unit.ps1 = scripts\checks\test.unit.ps1
