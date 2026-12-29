@@ -10,6 +10,7 @@ enum ExitCode {
     SetupError = 3     # The check could not run (for example, dotnet is missing).
     FormatError = 4    # The code does not match .editorconfig.
     PipelineError = 5  # The pipeline config is missing or invalid.
+    TestError = 6      # At least one test failed.
 }
 
 # Exit codes defined by Claude Code hooks.
