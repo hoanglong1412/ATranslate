@@ -113,7 +113,7 @@ public sealed class RegionTests : IDisposable
         using var picture = new Helper(() => Helper.Picture("Under the popup"));
         picture.Run(f => f.Bounds = popup);
         app.Click("PinButton");
-        AppSession.Until(() => app.Popup.Patterns.Window.Pattern.IsTopmost, "pinned");
+        AppSession.Until(() => app.IsTopmost, "pinned");
         app.Input = "popup words";
 
         Drag(app, new System.Drawing.Rectangle(popup.Left + 10, popup.Top + 40, popup.Width - 20, popup.Height - 50));

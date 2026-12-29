@@ -82,17 +82,17 @@ public sealed class StateTests : IDisposable
         var moved = app.Popup.BoundingRectangle;
         Assert.NotEqual(start.Location, moved.Location);
         app.Click("PinButton");
-        AppSession.Until(() => app.Popup.Patterns.Window.Pattern.IsTopmost, "pinned");
+        AppSession.Until(() => app.IsTopmost, "pinned");
 
         using (var other = new Helper(() => Helper.Editor("other")))
         {
-            Assert.True(app.Popup.Patterns.Window.Pattern.IsTopmost);
+            Assert.True(app.IsTopmost);
         }
 
         app.Restart();
 
         Assert.Equal(moved.Location, app.Popup.BoundingRectangle.Location);
-        Assert.False(app.Popup.Patterns.Window.Pattern.IsTopmost);
+        Assert.False(app.IsTopmost);
     }
 
     [Theory]

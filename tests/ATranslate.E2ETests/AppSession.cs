@@ -45,6 +45,9 @@ internal sealed class AppSession : IDisposable
 
     public string Output => Box("OutputBox").Text;
 
+    /// <summary>False also while UI Automation does not yet offer the window pattern.</summary>
+    public bool IsTopmost => Window("ATranslate")?.Patterns.Window.PatternOrDefault?.IsTopmost.ValueOrDefault == true;
+
     public string State => Element("StateText").Name;
 
     public string? Error => Window("ATranslate")?.FindFirstDescendant(c => c.ByAutomationId("ErrorText")) is { IsOffscreen: false } e ? e.Name : null;
