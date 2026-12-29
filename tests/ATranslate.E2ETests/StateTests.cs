@@ -77,7 +77,8 @@ public sealed class StateTests : IDisposable
         using var app = new AppSession(_server.Url);
         var start = app.Popup.BoundingRectangle;
 
-        Mouse.Drag(new System.Drawing.Point(start.Left + 180, start.Top + 18), new System.Drawing.Point(start.Left - 120, start.Top - 82));
+        // A point of the title bar, inside the margin that holds the shadow.
+        Mouse.Drag(new System.Drawing.Point(start.Left + 240, start.Top + 50), new System.Drawing.Point(start.Left - 60, start.Top - 50));
         Thread.Sleep(800);
         var moved = app.Popup.BoundingRectangle;
         Assert.NotEqual(start.Location, moved.Location);

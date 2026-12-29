@@ -25,7 +25,7 @@ AI chạy mọi phần kiểm tra và báo lại lệnh, kết quả, ảnh ch�
 Scenarios: c01 `First start`, `Editing text`, `Long text`, `Controls are visible`, `Empty input`, `Default theme`, `Switch theme`, `Readable in both themes`.
 
 - [x] 3.1 Tạo icon cho khay, nút tiêu đề và engine; xuất ra một ảnh và đưa vào báo cáo.
-- [ ] 3.2 Spike: blur của Windows 10 khi kéo cửa sổ ở hai theme, so với nền trong mờ; ghi lại.
+- [x] 3.2 Spike: blur của Windows 10 khi kéo cửa sổ ở hai theme, so với nền trong mờ; ghi lại.
 - [x] 3.3 Viết test fail: input trống thì không làm gì, hai theme cùng bộ key, nút tiêu đề lấy từ danh sách.
 - [x] 3.4 Dựng toàn bộ popup với ngôn ngữ tĩnh và placeholder, chữ nằm trong `.resx`; test pass.
 - [x] 3.5 Dựng màn hình cài đặt với engine và phím tắt tĩnh, mở bằng nút cài đặt.
@@ -116,7 +116,7 @@ Scenarios: c01 `Open settings`; c02 `Single key is refused`; c03 `Hotkey was cha
 ## Ghi chú khi implement
 
 - 2.1-2.3, 4.3: không tạo echo engine; test được viết sau code (xem `decisions.vn.md`).
-- 3.2: **còn mở.** Blur đã làm, nhưng chưa ai xem trên Windows 10.
+- 3.2: đóng theo lựa chọn góc bo không blur của chủ dự án; blur chưa từng được thử trên Windows 10.
 - 3.7, 9.4: ảnh chụp lấy từ runner CI; icon khay hệ thống mới chỉ xem trong Wine.
 - 5.1: đã thử Notepad, Edge và cửa sổ test; chưa thử Word, VS Code, Chrome, Windows Terminal.
 - 5.5: popup không có nút minimize nên test ẩn nó đi.

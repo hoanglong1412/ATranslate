@@ -219,7 +219,7 @@ User          IHotkey          Popup            Popup       TranslateSelection  
 | Có app không hỗ trợ cả UI Automation lẫn Ctrl+Insert | hộp lỗi; sau này thêm luật riêng từng app | spike: Notepad, Edge, Chrome, Word, Terminal, VS Code |
 | Trả clipboard bị mất định dạng đặc biệt | dùng UI Automation trước, ít khi phải trả | spike với chữ, ảnh, file |
 | Alt+D có thể không tới khi đang ở cửa sổ admin | xác minh trước khi làm thông báo | spike |
-| Blur bị giật hoặc khó đọc | dự phòng nền trong mờ | spike: kéo cửa sổ, cả hai theme |
+| Chữ phía sau lộ qua lớp kính | lớp phủ 94% | xem cả hai theme trên nền nhiều chữ |
 | Chọn lệch vùng khi các màn hình khác DPI | tính theo pixel thật | unit test với bố cục màn hình giả lập |
 | Chữ nhỏ đọc kém | phóng to vùng trước khi OCR | ảnh mẫu |
 | Ảnh lớn hơn 10.000 px | thu nhỏ lại | unit test |
@@ -232,7 +232,7 @@ Không có desktop Windows 10. Các spike chạy trên runner `windows-latest` c
 
 | Spike | Kết quả | Chưa kiểm chứng |
 |---|---|---|
-| 3.2 Blur | Blur-behind qua `SetWindowCompositionAttribute` với lớp phủ màu 90%; chỉ riêng lớp phủ vẫn đọc được | Độ mượt và hình ảnh blur trên Windows 10 |
+| 3.2 Blur | Không thử trên Windows 10: chủ dự án chọn góc bo không blur nên code blur đã bị xoá | Độ dễ đọc trên nền nhiều chữ ở desktop thật |
 | 5.1 Selection | Notepad (txt, md), Edge (html) và editor WinForms đạt; cửa sổ không có text pattern đạt qua Ctrl+Insert | Word, VS Code, Chrome, Windows Terminal |
 | 6.1 Clipboard | Text, ảnh và danh sách file còn nguyên sau khi sao lưu và khôi phục | Định dạng chỉ có GDI handle (ví dụ metafile đơn thuần) bị mất |
 | 6.1 Administrator | Runner không tách UAC nên không tạo được cặp app thường và app admin | Thông báo administrator trên desktop thật |

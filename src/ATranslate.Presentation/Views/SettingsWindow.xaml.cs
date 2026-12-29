@@ -1,7 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Input;
 using ATranslate.Domain;
-using ATranslate.Services;
 using ATranslate.ViewModels;
 
 namespace ATranslate.Views;
@@ -18,12 +17,6 @@ public partial class SettingsWindow : Window
         TitleBar.MouseLeftButtonDown += (_, _) => DragMove();
         Deactivated += (_, _) => _viewModel.CancelPick();
         Closed += (_, _) => _viewModel.CancelPick();
-    }
-
-    protected override void OnSourceInitialized(EventArgs e)
-    {
-        base.OnSourceInitialized(e);
-        NativeWindow.EnableBlur(this);
     }
 
     protected override void OnPreviewKeyDown(System.Windows.Input.KeyEventArgs e)

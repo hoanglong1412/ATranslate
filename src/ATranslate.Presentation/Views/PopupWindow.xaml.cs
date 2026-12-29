@@ -13,7 +13,8 @@ namespace ATranslate.Views;
 public partial class PopupWindow : Window
 {
     /// <summary>Gap between the popup and the edges of the screen at its default position.</summary>
-    private const int DefaultMargin = 12;
+    // The window already has a transparent margin for its shadow.
+    private const int DefaultMargin = 0;
 
     private readonly SettingsSession _settings;
     private bool _placed;
@@ -50,12 +51,6 @@ public partial class PopupWindow : Window
 
         Activate();
         NativeWindow.BringToFront(this);
-    }
-
-    protected override void OnSourceInitialized(EventArgs e)
-    {
-        base.OnSourceInitialized(e);
-        NativeWindow.EnableBlur(this);
     }
 
     protected override void OnClosing(CancelEventArgs e)

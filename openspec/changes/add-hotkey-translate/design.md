@@ -109,7 +109,7 @@ Presentation ──> Application ──> Domain
 - **Buttons:** header buttons come from a list in the view model: icon, tooltip key, command. Rejected: fixed XAML buttons.
 - **Themes:** each theme is one resource dictionary with the same keys. Views use `DynamicResource`. A test compares the keys.
 - **Languages:** every UI string lives in `.resx` and is read through one localization service. English only for now.
-- **Glass:** Windows 10 blur behind a tinted brush, with a plain translucent fallback. Rejected: Windows 11 backdrop, unavailable here.
+- **Glass:** rounded, nearly opaque tint (94%) with light drawn inside the window and a shadow; no blur. Windows 10 cannot blur behind rounded corners, and the owner (on Windows 10) chose the corners. Rejected: blur behind a square window; Windows 11 backdrop, unavailable here.
 
 ### 7. Hotkeys, tray and single instance
 
@@ -219,7 +219,7 @@ User          IHotkey          Popup            Popup       TranslateSelection  
 | Some apps support neither UI Automation nor Ctrl+Insert | error box; add a per-app rule later | spike: Notepad, Edge, Chrome, Word, Terminal, VS Code |
 | Clipboard restore loses special formats | UI Automation first, so restore is rarely needed | spike with text, image and files |
 | Alt+D may not arrive over an administrator window | verify before building the message | spike |
-| Blur lags or looks unreadable | plain translucent fallback | spike: drag the window, both themes |
+| Text behind the window shows through the glass | tint of 94% | look at both themes over a busy background |
 | Wrong region on mixed-DPI screens | physical pixels everywhere | unit test with simulated screen layouts |
 | Small text is read badly | enlarge the region before OCR | sample images |
 | Picture larger than 10,000 px | scale it down | unit test |
@@ -232,7 +232,7 @@ No Windows 10 desktop was available. The spikes ran on a GitHub `windows-latest`
 
 | Spike | Result | Not verified |
 |---|---|---|
-| 3.2 Blur | `SetWindowCompositionAttribute` blur-behind with a 90% tint; the tint alone is readable | How blur looks and drags on Windows 10 |
+| 3.2 Blur | Not tried on Windows 10: the owner chose rounded corners without blur, so the blur code was removed | Readability over a busy background on a real desktop |
 | 5.1 Selection | Notepad (txt, md), Edge (html) and a WinForms editor pass; a window without a text pattern passes through Ctrl+Insert | Word, VS Code, Chrome, Windows Terminal |
 | 6.1 Clipboard | Text, image and file list survive a memory-format backup and restore | GDI-handle-only formats (for example a bare metafile) are lost |
 | 6.1 Administrator | The runner has no UAC split, so no non-elevated app can meet an elevated one | The administrator message on a real desktop |

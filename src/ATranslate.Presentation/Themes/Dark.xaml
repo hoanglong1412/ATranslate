@@ -1,15 +1,35 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <SolidColorBrush x:Key="WindowBackground" Color="#E61B1E26" />
-    <SolidColorBrush x:Key="PanelBackground" Color="#F2252936" />
-    <SolidColorBrush x:Key="InputBackground" Color="#99101218" />
-    <SolidColorBrush x:Key="TextBrush" Color="#FFF2F4F8" />
-    <SolidColorBrush x:Key="SubtleTextBrush" Color="#FFAAB1BF" />
-    <SolidColorBrush x:Key="AccentBrush" Color="#FF2F81F7" />
+    <!-- Windows 10 cannot blur behind rounded corners, so the glass is a nearly opaque tint with light drawn inside. -->
+    <SolidColorBrush x:Key="WindowBackground" Color="#F012162C" />
+    <RadialGradientBrush x:Key="WindowGlowTop" Center="0,0" GradientOrigin="0,0" RadiusX="1.2" RadiusY="0.7">
+        <GradientStop Offset="0" Color="#577C5CFF" />
+        <GradientStop Offset="1" Color="#007C5CFF" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="WindowGlowBottom" Center="1,1" GradientOrigin="1,1" RadiusX="1.1" RadiusY="0.7">
+        <GradientStop Offset="0" Color="#3800B8D9" />
+        <GradientStop Offset="1" Color="#0000B8D9" />
+    </RadialGradientBrush>
+    <LinearGradientBrush x:Key="WindowSheen" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#12FFFFFF" />
+        <GradientStop Offset="0.22" Color="#00FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="WindowEdge" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#80FFFFFF" />
+        <GradientStop Offset="0.08" Color="#3DFFFFFF" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="PanelBackground" Color="#FF22263D" />
+    <SolidColorBrush x:Key="InputBackground" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="TextBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="SubtleTextBrush" Color="#FFC3C8E4" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF8FB4FF" />
+    <SolidColorBrush x:Key="ButtonBrush" Color="#FF3F5FE0" />
     <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="BorderLineBrush" Color="#40FFFFFF" />
-    <SolidColorBrush x:Key="HoverBrush" Color="#30FFFFFF" />
-    <SolidColorBrush x:Key="ErrorBackground" Color="#FF5C1F24" />
-    <SolidColorBrush x:Key="ErrorTextBrush" Color="#FFFFD9DC" />
-    <SolidColorBrush x:Key="ErrorBorderBrush" Color="#FFE5484D" />
+    <SolidColorBrush x:Key="BorderLineBrush" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#1FFFFFFF" />
+    <SolidColorBrush x:Key="ActiveBrush" Color="#FF6EE7B7" />
+    <SolidColorBrush x:Key="InactiveBrush" Color="#FFCBD0E8" />
+    <SolidColorBrush x:Key="ErrorBackground" Color="#8C961838" />
+    <SolidColorBrush x:Key="ErrorTextBrush" Color="#FFFFE3EA" />
+    <SolidColorBrush x:Key="ErrorBorderBrush" Color="#FFFF8FAB" />
 </ResourceDictionary>

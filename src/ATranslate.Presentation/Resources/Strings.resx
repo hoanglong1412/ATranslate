@@ -18,6 +18,7 @@
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="Close" xml:space="preserve"><value>Close</value></data>
   <data name="SettingsEngine" xml:space="preserve"><value>Translation engine</value></data>
+  <data name="EngineUnavailable" xml:space="preserve"><value>Not available yet</value></data>
   <data name="SettingsHotkeys" xml:space="preserve"><value>Hotkeys</value></data>
   <data name="RestoreDefaults" xml:space="preserve"><value>Restore default hotkeys</value></data>
   <data name="HotkeyToggle" xml:space="preserve"><value>Turn on or off</value></data>

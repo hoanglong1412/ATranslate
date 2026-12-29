@@ -3,15 +3,15 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:s="clr-namespace:ATranslate.Services"
         xmlns:vm="clr-namespace:ATranslate.ViewModels"
-        Title="ATranslate" Width="420" Height="540"
+        Title="ATranslate" Width="472" Height="612"
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
         Topmost="{Binding IsPinned}">
     <Window.Resources>
         <s:IconConverter x:Key="Icon" />
         <BooleanToVisibilityConverter x:Key="Visible" />
     </Window.Resources>
-    <Border Background="{DynamicResource WindowBackground}" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1">
-        <Grid Margin="12,6,12,12" TextElement.Foreground="{DynamicResource TextBrush}">
+    <ContentControl Style="{StaticResource GlassSurface}">
+        <Grid TextElement.Foreground="{DynamicResource TextBrush}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -21,7 +21,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <DockPanel x:Name="TitleBar" Background="Transparent" Margin="0,0,0,6">
+            <DockPanel x:Name="TitleBar" Background="Transparent" Margin="0,0,0,12">
                 <Button x:Name="CloseButton" DockPanel.Dock="Right" Style="{StaticResource IconButton}" ToolTip="{s:Str Close}"
                         AutomationProperties.AutomationId="CloseButton" AutomationProperties.Name="{s:Str Close}">
                     <Path Data="{StaticResource IconClose}" Fill="{DynamicResource TextBrush}" Stretch="Uniform" Width="11" Height="11" />
@@ -36,7 +36,7 @@
                         <DataTemplate DataType="{x:Type vm:HeaderButton}">
                             <Button Style="{StaticResource IconButton}" Command="{Binding Command}" ToolTip="{Binding ToolTip}"
                                     AutomationProperties.AutomationId="{Binding Id}" AutomationProperties.Name="{Binding ToolTip}">
-                                <Path Data="{Binding IconKey, Converter={StaticResource Icon}}" Stretch="Uniform" Width="14" Height="14">
+                                <Path Data="{Binding IconKey, Converter={StaticResource Icon}}" Stretch="Uniform" Width="16" Height="16">
                                     <Path.Style>
                                         <Style TargetType="Path">
                                             <Setter Property="Fill" Value="{DynamicResource SubtleTextBrush}" />
@@ -53,13 +53,29 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="{s:Str AppName}" FontWeight="SemiBold" FontSize="14" />
-                    <TextBlock Text="{Binding StateText}" Margin="8,1,0,0" Foreground="{DynamicResource SubtleTextBrush}"
-                               AutomationProperties.AutomationId="StateText" />
+                    <TextBlock Text="{s:Str AppName}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
+                    <Border Margin="10,0,0,0" Padding="10,3" CornerRadius="11" BorderThickness="1" VerticalAlignment="Center"
+                            Background="{DynamicResource InputBackground}" BorderBrush="{DynamicResource BorderLineBrush}">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Margin="0,1,6,0" VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{DynamicResource ActiveBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                                <Setter Property="Fill" Value="{DynamicResource InactiveBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding StateText}" FontSize="12" AutomationProperties.AutomationId="StateText" />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </DockPanel>
 
-            <Border Grid.Row="1" Margin="0,0,0,6" Padding="8,6" CornerRadius="4" BorderThickness="1"
+            <Border Grid.Row="1" Margin="0,0,0,12" Padding="14,10" CornerRadius="12" BorderThickness="1"
                     Background="{DynamicResource ErrorBackground}" BorderBrush="{DynamicResource ErrorBorderBrush}">
                 <Border.Style>
                     <Style TargetType="Border">
@@ -78,7 +94,7 @@
                 <TextBox x:Name="InputBox" Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
                          AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                          AutomationProperties.AutomationId="InputBox" />
-                <TextBlock Text="{s:Str InputPlaceholder}" Margin="10,7" IsHitTestVisible="False" FontSize="14"
+                <TextBlock Text="{s:Str InputPlaceholder}" Margin="17,13" IsHitTestVisible="False" FontSize="15"
                            Foreground="{DynamicResource SubtleTextBrush}">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
@@ -93,7 +109,7 @@
                 </TextBlock>
             </Grid>
 
-            <Grid Grid.Row="3" Margin="0,8,0,0">
+            <Grid Grid.Row="3" Margin="0,12,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition />
                     <ColumnDefinition Width="Auto" />
@@ -103,13 +119,13 @@
                 <ComboBox ItemsSource="{Binding SourceLanguages}" SelectedValue="{Binding SourceLanguage}"
                           SelectedValuePath="Code" DisplayMemberPath="Name" ToolTip="{s:Str SourceLanguage}"
                           AutomationProperties.AutomationId="SourceCombo" />
-                <Path Grid.Column="1" Margin="6,0" VerticalAlignment="Center" Fill="{DynamicResource SubtleTextBrush}"
+                <Path Grid.Column="1" Margin="8,0" VerticalAlignment="Center" Fill="{DynamicResource SubtleTextBrush}"
                       Data="M0,4 H8 V1 L14,5 8,9 V6 H0 Z" />
                 <ComboBox Grid.Column="2" ItemsSource="{Binding TargetLanguages}" SelectedValue="{Binding TargetLanguage}"
                           SelectedValuePath="Code" DisplayMemberPath="Name" ToolTip="{s:Str TargetLanguage}"
                           AutomationProperties.AutomationId="TargetCombo" />
-                <Button Grid.Column="3" Margin="8,0,0,0" Height="30" Content="{s:Str Translate}" Command="{Binding TranslateCommand}"
-                        Background="{DynamicResource AccentBrush}" Foreground="{DynamicResource AccentTextBrush}"
+                <Button Grid.Column="3" Margin="8,0,0,0" Height="44" Padding="18,0" BorderThickness="0" FontWeight="SemiBold" Content="{s:Str Translate}" Command="{Binding TranslateCommand}"
+                        Background="{DynamicResource ButtonBrush}" Foreground="{DynamicResource AccentTextBrush}"
                         AutomationProperties.AutomationId="TranslateButton" />
             </Grid>
 
@@ -122,7 +138,7 @@
                 <TextBox Text="{Binding OutputText, UpdateSourceTrigger=PropertyChanged}"
                          AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                          AutomationProperties.AutomationId="OutputBox" />
-                <TextBlock Text="{s:Str OutputPlaceholder}" Margin="10,7" IsHitTestVisible="False" FontSize="14"
+                <TextBlock Text="{s:Str OutputPlaceholder}" Margin="17,13" IsHitTestVisible="False" FontSize="15"
                            Foreground="{DynamicResource SubtleTextBrush}">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
@@ -137,5 +153,5 @@
                 </TextBlock>
             </Grid>
         </Grid>
-    </Border>
+    </ContentControl>
 </Window>

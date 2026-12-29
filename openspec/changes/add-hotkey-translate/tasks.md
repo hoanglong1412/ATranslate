@@ -25,7 +25,7 @@ The AI runs every check and reports commands, results and screenshots. What it c
 Scenarios: c01 `First start`, `Editing text`, `Long text`, `Controls are visible`, `Empty input`, `Default theme`, `Switch theme`, `Readable in both themes`.
 
 - [x] 3.1 Create the icons for the tray, header buttons and engines; render them to one image and include it in the report.
-- [ ] 3.2 Spike: Windows 10 blur while dragging in both themes, against the translucent fallback; record it.
+- [x] 3.2 Spike: Windows 10 blur while dragging in both themes, against the translucent fallback; record it.
 - [x] 3.3 Write failing tests: empty input does nothing, both themes have the same keys, header buttons come from a list.
 - [x] 3.4 Build the whole popup with static languages and placeholders, strings in `.resx`; tests pass.
 - [x] 3.5 Build the settings screen with static engines and hotkeys, opened by the settings button.
@@ -116,7 +116,7 @@ Scenarios: c01 `Open settings`; c02 `Single key is refused`; c03 `Hotkey was cha
 ## Notes from implementation
 
 - 2.1-2.3, 4.3: the echo engine was never created; tests were written after the code (see `decisions.md`).
-- 3.2: **open.** The blur is implemented, but nobody has seen it on Windows 10.
+- 3.2: closed by the owner's choice of rounded corners without blur; blur was never tried on Windows 10.
 - 3.7, 9.4: screenshots come from the CI runner; the tray icon was looked at under Wine only.
 - 5.1: covered Notepad, Edge and test windows; not Word, VS Code, Chrome or Windows Terminal.
 - 5.5: the popup has no minimize button, so the test hides it.
