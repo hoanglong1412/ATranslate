@@ -46,7 +46,7 @@ internal sealed class AppSession : IDisposable
 
     public string State => Element("StateText").Name;
 
-    public string? Error => Popup.FindFirstDescendant(c => c.ByAutomationId("ErrorText")) is { IsOffscreen: false } e ? e.Name : null;
+    public string? Error => (Window("ATranslate") ?? Popup).FindFirstDescendant(c => c.ByAutomationId("ErrorText")) is { IsOffscreen: false } e ? e.Name : null;
 
     public bool TranslateEnabled => Element("TranslateButton").IsEnabled;
 

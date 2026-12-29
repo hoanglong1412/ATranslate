@@ -50,6 +50,20 @@ public class GoogleEngineTests
         Assert.Equal(AppError.ServiceUnreachable, outcome.Error);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("not an address")]
+    [InlineData("ftp://host/t")]
+    public async Task AnUnusableAddressIsUnreachable(string url)
+    {
+        using var http = new HttpClient();
+        var engine = new GoogleTranslateEngine(http, url, "c");
+
+        var outcome = await engine.TranslateAsync("a", LanguagePair.Default, CancellationToken.None);
+
+        Assert.Equal(AppError.ServiceUnreachable, outcome.Error);
+    }
+
     private static Task<TranslationOutcome> Translate(HttpMessageHandler handler, string text, string source) =>
         new GoogleTranslateEngine(new HttpClient(handler), "http://stub/t", "dict-chrome-ex")
             .TranslateAsync(text, new LanguagePair(source, "vi"), CancellationToken.None);

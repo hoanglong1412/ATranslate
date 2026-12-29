@@ -49,6 +49,11 @@ public sealed class GoogleTranslateEngine(HttpClient http, string url, string cl
         {
             return TranslationOutcome.Failure(AppError.ServiceUnreachable);
         }
+        catch (Exception e) when (e is InvalidOperationException or UriFormatException or NotSupportedException)
+        {
+            // The url in engines.json cannot be used.
+            return TranslationOutcome.Failure(AppError.ServiceUnreachable);
+        }
         catch (IOException)
         {
             return TranslationOutcome.Failure(AppError.ServiceUnreachable);
