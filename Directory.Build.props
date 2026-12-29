@@ -5,6 +5,9 @@
     <!-- IDE0005 (unnecessary using) only runs on build when XML documentation is generated -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- CommunityToolkit.Mvvm 8.4.0 needs Microsoft.Windows.SDK.NET.Ref 10.0.19041.38 or later (MVVMTKCFG0003).
+         SDKs older than 8.0.305 ship an older one. Only the Windows projects use this value. -->
+    <WindowsSdkPackageVersion>10.0.19041.53</WindowsSdkPackageVersion>
   </PropertyGroup>
 
   <!-- Git does not enable repository hooks on clone, so the first build does it. -->
