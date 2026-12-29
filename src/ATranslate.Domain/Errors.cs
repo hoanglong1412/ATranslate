@@ -14,6 +14,7 @@ public enum AppError
     OcrRecognizerMissing,
     NoTextRecognized,
     ScreenCaptureFailed,
+    TextRecognitionFailed,
 }
 
 /// <summary>Result of obtaining text from another app or from the screen.</summary>

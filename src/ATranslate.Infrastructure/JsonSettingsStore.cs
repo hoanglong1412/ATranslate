@@ -13,6 +13,7 @@ public sealed class JsonSettingsStore(string directory) : ISettingsStore
     private static readonly JsonSerializerOptions _options = new()
     {
         WriteIndented = true,
+        IgnoreReadOnlyProperties = true,
         PropertyNameCaseInsensitive = true,
         Converters = { new JsonStringEnumConverter() },
     };

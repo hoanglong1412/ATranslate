@@ -103,7 +103,8 @@
                 <ComboBox ItemsSource="{Binding SourceLanguages}" SelectedValue="{Binding SourceLanguage}"
                           SelectedValuePath="Code" DisplayMemberPath="Name" ToolTip="{s:Str SourceLanguage}"
                           AutomationProperties.AutomationId="SourceCombo" />
-                <TextBlock Grid.Column="1" Text="→" Margin="6,0" VerticalAlignment="Center" />
+                <Path Grid.Column="1" Margin="6,0" VerticalAlignment="Center" Fill="{DynamicResource SubtleTextBrush}"
+                      Data="M0,4 H8 V1 L14,5 8,9 V6 H0 Z" />
                 <ComboBox Grid.Column="2" ItemsSource="{Binding TargetLanguages}" SelectedValue="{Binding TargetLanguage}"
                           SelectedValuePath="Code" DisplayMemberPath="Name" ToolTip="{s:Str TargetLanguage}"
                           AutomationProperties.AutomationId="TargetCombo" />

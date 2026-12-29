@@ -46,7 +46,7 @@ public sealed class ScreenRegionReader(IOcrEngine ocr) : IScreenTextReader
             var origin = PixelRect.Union(screens);
             var part = selected.Intersect(origin).Offset(-origin.X, -origin.Y);
             var cropped = new CroppedBitmap(picture, new Int32Rect(part.X, part.Y, part.Width, part.Height));
-            return await ocr.RecognizeAsync(cropped, cancellationToken);
+            return await RecognizeAsync(cropped, cancellationToken);
         }
         catch (Exception e) when (e is ExternalException or ArgumentException or InvalidOperationException)
         {
@@ -59,6 +59,19 @@ public sealed class ScreenRegionReader(IOcrEngine ocr) : IScreenTextReader
     }
 
     public void Cancel() => _selection?.TrySetResult(null);
+
+    private async Task<TextCapture> RecognizeAsync(BitmapSource picture, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await ocr.RecognizeAsync(picture, cancellationToken);
+        }
+        catch (Exception e) when (e is ExternalException or ArgumentException or InvalidOperationException
+            or TypeLoadException or NotSupportedException or InvalidCastException)
+        {
+            return TextCapture.Failed(AppError.TextRecognitionFailed);
+        }
+    }
 
     private static void HidePopup(Window? popup, bool wasVisible, out List<PixelRect> screens, out BitmapSource picture)
     {

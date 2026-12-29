@@ -40,4 +40,5 @@
   <data name="ErrorOcrRecognizerMissing" xml:space="preserve"><value>Install the English language pack in Windows to read text from the screen.</value></data>
   <data name="ErrorNoTextRecognized" xml:space="preserve"><value>No text was recognized.</value></data>
   <data name="ErrorScreenCaptureFailed" xml:space="preserve"><value>The screen could not be captured.</value></data>
+  <data name="ErrorTextRecognitionFailed" xml:space="preserve"><value>Windows could not read the text in the picture.</value></data>
 </root>
