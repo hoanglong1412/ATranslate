@@ -61,4 +61,4 @@ powershell -NoProfile -File scripts/checks/test.e2e.ps1          # takes over ke
 powershell -NoProfile -File scripts/checks/test.e2e.ps1 -Live    # also calls real Google Translate
 ```
 
-One test: `dotnet test --filter "FullyQualifiedName~TestName"`. `.github/workflows/test.yml` runs all of them on every push.
+One test: `dotnet test --filter "FullyQualifiedName~TestName"`. CI does not run the tests.

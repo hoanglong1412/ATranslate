@@ -151,7 +151,7 @@ Presentation ──> Application ──> Domain
 | `test.integration.ps1` | integration tests |
 | `test.e2e.ps1` | E2E; with `-Live` also the live smoke test |
 
-- Hook pipelines and `on-push.yml` run only format and build; `test.yml` runs all tests on every push.
+- Hook pipelines and `on-push.yml` run only format and build; tests run on demand.
 - E2E points the Google engine `url` at a local stub server through `--data-dir`, so results are stable.
 - One live smoke test calls real Google. It and E2E run only when their script asks for them.
 - Rejected: all E2E against real Google, which can refuse requests or reword translations.

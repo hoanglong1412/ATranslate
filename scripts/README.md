@@ -45,14 +45,14 @@ build writes. The app is not restarted. An app running elsewhere, or as administ
 
 ## Test scripts
 
-Not part of any hook pipeline; run them on demand. `.github/workflows/test.yml` runs them on every push.
+Not part of any hook pipeline; run them on demand. CI does not run them.
 
 | Script | Runs |
 |---|---|
 | `checks/test.unit.ps1` | Unit tests |
 | `checks/test.integration.ps1` | Integration tests |
 | `checks/test.e2e.ps1` | End-to-end tests against the built app. They take over keyboard, mouse and clipboard. `-Live` also calls Google Translate |
-| `ci-report.ps1` | GitHub Actions only: publishes test results and screenshots as annotations |
+| `ci-report.ps1` | Publishes test results and screenshots as GitHub Actions annotations. No workflow calls it now |
 
 ## Run a pipeline by hand
 

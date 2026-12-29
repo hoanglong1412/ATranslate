@@ -36,6 +36,7 @@ public static class Composition
             },
             provider.GetRequiredService<SettingsSession>()));
         services.AddSingleton<ITranslationEngineSource>(provider => provider.GetRequiredService<EngineCatalog>());
+        services.AddSingleton<ITranslationEngineList>(provider => provider.GetRequiredService<EngineCatalog>());
         services.AddSingleton(provider => new TranslationCoordinator(
             provider.GetRequiredService<ITranslationEngineSource>(), TranslationCoordinator.DefaultTimeout));
 

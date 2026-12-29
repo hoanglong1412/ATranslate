@@ -172,7 +172,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{07AFC19E-D3F2-41B7-A940-B516E783ACF2}"
 	ProjectSection(SolutionItems) = preProject
 		.github\workflows\on-push.yml = .github\workflows\on-push.yml
-		.github\workflows\test.yml = .github\workflows\test.yml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "add-hotkey-translate", "add-hotkey-translate", "{5B0E7C21-9D44-4F6A-B1E3-2C8A6D91F407}"

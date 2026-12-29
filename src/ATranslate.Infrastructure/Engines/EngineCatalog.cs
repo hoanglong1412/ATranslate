@@ -8,7 +8,7 @@ namespace ATranslate.Infrastructure.Engines;
 /// The engines listed in engines.json. A class_handle is matched only against the factories given here,
 /// so the file cannot make the app create any other type.
 /// </summary>
-public sealed class EngineCatalog : ITranslationEngineSource
+public sealed class EngineCatalog : ITranslationEngineSource, ITranslationEngineList
 {
     public const string FileName = "engines.json";
 
@@ -41,6 +41,10 @@ public sealed class EngineCatalog : ITranslationEngineSource
     public EngineDefinition? Selected =>
         Engines.FirstOrDefault(e => e.Enabled && e.Id == _settings.Current.EngineId)
         ?? Engines.FirstOrDefault(e => e.Enabled);
+
+    public string? SelectedId => Selected?.Id;
+
+    public IReadOnlyList<EngineInfo> List() => Engines.Select(e => new EngineInfo(e.Id, e.Name, e.Icon, e.Enabled)).ToList();
 
     public ITranslationEngine Current
     {

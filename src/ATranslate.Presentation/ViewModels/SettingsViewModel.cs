@@ -1,21 +1,20 @@
 ﻿using ATranslate.Application;
 using ATranslate.Domain;
-using ATranslate.Infrastructure.Engines;
 using ATranslate.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace ATranslate.ViewModels;
 
-public sealed partial class EngineItem(EngineDefinition definition, bool isSelected, Action<string> select) : ObservableObject
+public sealed partial class EngineItem(EngineInfo engine, bool isSelected, Action<string> select) : ObservableObject
 {
-    public string Id => definition.Id;
+    public string Id => engine.Id;
 
-    public string Name => definition.Name;
+    public string Name => engine.Name;
 
-    public string IconKey => definition.Icon;
+    public string IconKey => engine.Icon;
 
-    public bool IsEnabled => definition.Enabled;
+    public bool IsEnabled => engine.Enabled;
 
     [ObservableProperty]
     private bool _isSelected = isSelected;
@@ -57,12 +56,12 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private string? _message;
 
-    public SettingsViewModel(SettingsSession settings, HotkeyController hotkeys, EngineCatalog catalog)
+    public SettingsViewModel(SettingsSession settings, HotkeyController hotkeys, ITranslationEngineList engines)
     {
         _settings = settings;
         _hotkeys = hotkeys;
-        var selected = catalog.Selected?.Id;
-        Engines = catalog.Engines
+        var selected = engines.SelectedId;
+        Engines = engines.List()
             .Select(e => new EngineItem(e, e.Id == selected, id => settings.Update(s => s with { EngineId = id })))
             .ToList();
         Fields = Enum.GetValues<HotkeyAction>()

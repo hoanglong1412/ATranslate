@@ -14,6 +14,18 @@ public interface ITranslationEngineSource
     ITranslationEngine Current { get; }
 }
 
+/// <summary>An engine as the settings screen lists it.</summary>
+public sealed record EngineInfo(string Id, string Name, string Icon, bool Enabled);
+
+/// <summary>Lists the engines the user can choose from.</summary>
+public interface ITranslationEngineList
+{
+    IReadOnlyList<EngineInfo> List();
+
+    /// <summary>The id of the engine in use, or null when none is usable.</summary>
+    string? SelectedId { get; }
+}
+
 public interface ISelectionReader
 {
     Task<TextCapture> ReadAsync(CancellationToken cancellationToken);

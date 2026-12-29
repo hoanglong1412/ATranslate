@@ -151,7 +151,7 @@ Presentation ──> Application ──> Domain
 | `test.integration.ps1` | integration test |
 | `test.e2e.ps1` | E2E; thêm `-Live` thì chạy cả smoke test gọi thật |
 
-- Pipeline của hook và `on-push.yml` chỉ chạy format và build; `test.yml` chạy toàn bộ test ở mỗi lần push.
+- Pipeline của hook và `on-push.yml` chỉ chạy format và build; test chạy khi cần.
 - E2E trỏ `url` của engine Google vào server giả trên máy qua `--data-dir`, nên kết quả ổn định.
 - Một smoke test gọi Google thật. Nó và E2E chỉ chạy khi script tương ứng yêu cầu.
 - Loại: mọi E2E gọi Google thật, vì Google có thể từ chối hoặc đổi cách dịch.
