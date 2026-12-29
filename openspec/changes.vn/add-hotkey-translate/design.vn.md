@@ -109,7 +109,7 @@ Presentation ──> Application ──> Domain
 - **Nút:** nút trên tiêu đề lấy từ danh sách trong view model: icon, khóa tooltip, command. Loại: nút cố định trong XAML.
 - **Theme:** mỗi theme là một resource dictionary cùng bộ key. View dùng `DynamicResource`. Có test so bộ key.
 - **Đa ngôn ngữ:** mọi chữ giao diện nằm trong `.resx`, đọc qua một service. Hiện chỉ có tiếng Anh.
-- **Kính mờ:** blur của Windows 10 sau lớp màu, dự phòng là nền trong mờ. Loại: backdrop của Windows 11, máy này không có.
+- **Kính mờ:** nền bo góc gần đục (94%), có ánh sáng vẽ bên trong cửa sổ và bóng đổ; không blur. Windows 10 không blur được sau góc bo, và chủ dự án (dùng Windows 10) chọn góc bo. Loại: blur với cửa sổ vuông; backdrop của Windows 11, không có ở đây.
 
 ### 7. Hotkeys, tray and single instance
 
