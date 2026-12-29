@@ -1,10 +1,10 @@
 ﻿using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using ATranslate.Application;
 using ATranslate.Domain;
-using ATranslate.Infrastructure.Ocr;
 using ATranslate.Views;
 using Drawing = System.Drawing;
 using Forms = System.Windows.Forms;
@@ -64,13 +64,22 @@ public sealed class ScreenRegionReader(IOcrEngine ocr) : IScreenTextReader
     {
         try
         {
-            return await ocr.RecognizeAsync(picture, cancellationToken);
+            return await ocr.RecognizeAsync(ToPixelImage(picture), cancellationToken);
         }
         catch (Exception e) when (e is ExternalException or ArgumentException or InvalidOperationException
             or TypeLoadException or NotSupportedException or InvalidCastException)
         {
             return TextCapture.Failed(AppError.TextRecognitionFailed);
         }
+    }
+
+    private static PixelImage ToPixelImage(BitmapSource picture)
+    {
+        var source = new FormatConvertedBitmap(picture, PixelFormats.Bgr32, null, 0);
+        var stride = source.PixelWidth * PixelImage.BytesPerPixel;
+        var pixels = new byte[stride * source.PixelHeight];
+        source.CopyPixels(pixels, stride, 0);
+        return new PixelImage(source.PixelWidth, source.PixelHeight, pixels);
     }
 
     private static void HidePopup(Window? popup, bool wasVisible, out List<PixelRect> screens, out BitmapSource picture)

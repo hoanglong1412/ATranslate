@@ -3,6 +3,7 @@ using System.IO.Packaging;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using ATranslate.Application;
 using ATranslate.Domain;
 using ATranslate.Infrastructure.Ocr;
 using Xunit.Abstractions;
@@ -52,9 +53,9 @@ public class OcrTests(ITestOutputHelper output)
     private static void SkipWithoutRecognizer() =>
         Skip.IfNot(WindowsOcr.IsRecognizerInstalled, "The English OCR recognizer is not installed on this machine.");
 
-    private static BitmapSource Render(params string[] lines)
+    private static PixelImage Render(params string[] lines)
     {
-        BitmapSource? picture = null;
+        PixelImage? picture = null;
         Support.OnUiThread(() =>
         {
             const int width = 600;
@@ -74,8 +75,10 @@ public class OcrTests(ITestOutputHelper output)
 
             var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
             bitmap.Render(visual);
-            bitmap.Freeze();
-            picture = bitmap;
+            var source = new FormatConvertedBitmap(bitmap, PixelFormats.Bgr32, null, 0);
+            var pixels = new byte[width * height * PixelImage.BytesPerPixel];
+            source.CopyPixels(pixels, width * PixelImage.BytesPerPixel, 0);
+            picture = new PixelImage(width, height, pixels);
         });
         return picture!;
     }

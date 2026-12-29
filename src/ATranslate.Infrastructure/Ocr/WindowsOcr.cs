@@ -2,16 +2,12 @@
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using ATranslate.Application;
 using ATranslate.Domain;
 using global::Windows.Graphics.Imaging;
 using global::Windows.Media.Ocr;
 
 namespace ATranslate.Infrastructure.Ocr;
-
-public interface IOcrEngine
-{
-    Task<TextCapture> RecognizeAsync(BitmapSource picture, CancellationToken cancellationToken);
-}
 
 /// <summary>Windows OCR with the English recognizer. The picture stays in memory.</summary>
 public sealed class WindowsOcr : IOcrEngine
@@ -43,7 +39,7 @@ public sealed class WindowsOcr : IOcrEngine
         return Math.Min(scale, (double)maximum / longer);
     }
 
-    public async Task<TextCapture> RecognizeAsync(BitmapSource picture, CancellationToken cancellationToken)
+    public async Task<TextCapture> RecognizeAsync(PixelImage picture, CancellationToken cancellationToken)
     {
         var engine = _create();
         if (engine is null)
@@ -67,17 +63,19 @@ public sealed class WindowsOcr : IOcrEngine
         return OcrEngine.IsLanguageSupported(language) ? OcrEngine.TryCreateFromLanguage(language) : null;
     }
 
-    private static SoftwareBitmap ToSoftwareBitmap(BitmapSource picture, int maximum)
+    private static SoftwareBitmap ToSoftwareBitmap(PixelImage image, int maximum)
     {
+        const double dpi = 96; // One device-independent unit per pixel.
+        var picture = BitmapSource.Create(
+            image.Width, image.Height, dpi, dpi, PixelFormats.Bgr32, null, image.Pixels, image.Stride);
         var scale = ScaleFor(picture.PixelWidth, picture.PixelHeight, maximum);
         BitmapSource source = scale == 1.0 ? picture : new TransformedBitmap(picture, new ScaleTransform(scale, scale));
         source = new FormatConvertedBitmap(source, PixelFormats.Bgra32, null, 0);
 
         var width = Math.Min(source.PixelWidth, maximum);
         var height = Math.Min(source.PixelHeight, maximum);
-        const int bytesPerPixel = 4;
-        var pixels = new byte[width * height * bytesPerPixel];
-        source.CopyPixels(new Int32Rect(0, 0, width, height), pixels, width * bytesPerPixel, 0);
+        var pixels = new byte[width * height * PixelImage.BytesPerPixel];
+        source.CopyPixels(new Int32Rect(0, 0, width, height), pixels, width * PixelImage.BytesPerPixel, 0);
         return SoftwareBitmap.CreateCopyFromBuffer(pixels.AsBuffer(), BitmapPixelFormat.Bgra8, width, height, BitmapAlphaMode.Ignore);
     }
 }

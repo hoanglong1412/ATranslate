@@ -19,6 +19,20 @@ public interface ISelectionReader
     Task<TextCapture> ReadAsync(CancellationToken cancellationToken);
 }
 
+/// <summary>A picture held in memory: 32-bit BGR pixels (the fourth byte is unused), row by row from the top.</summary>
+public sealed record PixelImage(int Width, int Height, byte[] Pixels)
+{
+    public const int BytesPerPixel = 4;
+
+    public int Stride => Width * BytesPerPixel;
+}
+
+/// <summary>Reads the text in a picture.</summary>
+public interface IOcrEngine
+{
+    Task<TextCapture> RecognizeAsync(PixelImage picture, CancellationToken cancellationToken);
+}
+
 /// <summary>Lets the user pick a screen region and reads the text in it.</summary>
 public interface IScreenTextReader
 {
