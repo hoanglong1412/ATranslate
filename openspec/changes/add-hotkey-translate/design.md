@@ -225,6 +225,18 @@ User          IHotkey          Popup            Popup       TranslateSelection  
 
 Each spike runs at the start of the slice that needs it. Its result is recorded here before that slice is built.
 
+### Spike results (2026-12-29)
+
+No Windows 10 desktop was available. The spikes ran on a GitHub `windows-latest` runner and under Wine.
+
+| Spike | Result | Not verified |
+|---|---|---|
+| 3.2 Blur | `SetWindowCompositionAttribute` blur-behind with a 90% tint; the tint alone is readable | How blur looks and drags on Windows 10 |
+| 5.1 Selection | Notepad (txt, md), Edge (html) and a WinForms editor pass; a window without a text pattern passes through Ctrl+Insert | Word, VS Code, Chrome, Windows Terminal |
+| 6.1 Clipboard | Text, image and file list survive a memory-format backup and restore | GDI-handle-only formats (for example a bare metafile) are lost |
+| 6.1 Administrator | The runner has no UAC split, so no non-elevated app can meet an elevated one | The administrator message on a real desktop |
+| 7.1 Freeze | Screens are captured before the overlay opens; the popup is excluded and hidden first | A real open menu under Alt+S |
+
 ## Migration Plan
 
 - The project `src/ATranslate` is renamed to `src/ATranslate.Presentation`.

@@ -225,6 +225,18 @@ User          IHotkey          Popup            Popup       TranslateSelection  
 
 Mỗi spike chạy ở đầu slice cần nó. Kết quả được ghi vào đây trước khi làm slice đó.
 
+### Spike result (2026-12-29)
+
+Không có desktop Windows 10. Các spike chạy trên runner `windows-latest` của GitHub và trong Wine.
+
+| Spike | Kết quả | Chưa kiểm chứng |
+|---|---|---|
+| 3.2 Blur | Blur-behind qua `SetWindowCompositionAttribute` với lớp phủ màu 90%; chỉ riêng lớp phủ vẫn đọc được | Độ mượt và hình ảnh blur trên Windows 10 |
+| 5.1 Selection | Notepad (txt, md), Edge (html) và editor WinForms đạt; cửa sổ không có text pattern đạt qua Ctrl+Insert | Word, VS Code, Chrome, Windows Terminal |
+| 6.1 Clipboard | Text, ảnh và danh sách file còn nguyên sau khi sao lưu và khôi phục | Định dạng chỉ có GDI handle (ví dụ metafile đơn thuần) bị mất |
+| 6.1 Administrator | Runner không tách UAC nên không tạo được cặp app thường và app admin | Thông báo administrator trên desktop thật |
+| 7.1 Freeze | Chụp màn hình trước khi mở overlay; popup bị loại khỏi ảnh và ẩn trước | Menu đang mở thật khi bấm Alt+S |
+
 ## Migration Plan
 
 - Đổi tên project `src/ATranslate` thành `src/ATranslate.Presentation`.

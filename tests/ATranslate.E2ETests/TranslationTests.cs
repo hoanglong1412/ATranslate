@@ -18,9 +18,9 @@ public sealed class TranslationTests : IDisposable
         Assert.Null(app.Error);
         Assert.Single(app.Windows());
         var area = System.Windows.Forms.Screen.PrimaryScreen!.WorkingArea;
-        var bounds = app.Popup.BoundingRectangle;
-        Assert.InRange(area.Right - bounds.Right, 0, 40);
-        Assert.InRange(area.Bottom - bounds.Bottom, 0, 40);
+        AppSession.Until(
+            () => app.Popup.BoundingRectangle is var b && area.Right - b.Right is >= 0 and <= 40 && area.Bottom - b.Bottom is >= 0 and <= 40,
+            $"the popup at the bottom right of {area} (it is at {app.Popup.BoundingRectangle})");
         app.Screenshot("dark-empty");
     }
 

@@ -23,7 +23,7 @@ internal sealed class AppSession : IDisposable
         }
 
         Process = Start();
-        Popup = WaitFor(() => Window("ATranslate"), "the popup");
+        WaitForPopup();
     }
 
     public static string Executable { get; } = Path.Combine(AppContext.BaseDirectory, "ATranslate.exe");
@@ -32,7 +32,8 @@ internal sealed class AppSession : IDisposable
 
     public Process Process { get; private set; }
 
-    public Window Popup { get; private set; }
+    /// <summary>Looked up on every use: an element taken too early can stay incomplete.</summary>
+    public Window Popup => Window("ATranslate") ?? throw new InvalidOperationException("The popup is not on screen.");
 
     public string SettingsFile => Path.Combine(DataDirectory, "settings.json");
 
@@ -46,7 +47,7 @@ internal sealed class AppSession : IDisposable
 
     public string State => Element("StateText").Name;
 
-    public string? Error => (Window("ATranslate") ?? Popup).FindFirstDescendant(c => c.ByAutomationId("ErrorText")) is { IsOffscreen: false } e ? e.Name : null;
+    public string? Error => Window("ATranslate")?.FindFirstDescendant(c => c.ByAutomationId("ErrorText")) is { IsOffscreen: false } e ? e.Name : null;
 
     public bool TranslateEnabled => Element("TranslateButton").IsEnabled;
 
@@ -69,9 +70,7 @@ internal sealed class AppSession : IDisposable
     {
         try
         {
-            // The popup is looked up again on every try: an element taken while the window
-            // was still being built can stay without children.
-            return WaitFor(() => (root ?? Window("ATranslate") ?? Popup).FindFirstDescendant(c => c.ByAutomationId(id)), id);
+            return WaitFor(() => (root ?? Window("ATranslate"))?.FindFirstDescendant(c => c.ByAutomationId(id)), id);
         }
         catch (TimeoutException e)
         {
@@ -133,7 +132,7 @@ internal sealed class AppSession : IDisposable
     {
         Kill();
         Process = Start();
-        Popup = WaitFor(() => Window("ATranslate"), "the popup after restart");
+        WaitForPopup();
     }
 
     public void Screenshot(string name, AutomationElement? window = null)
@@ -157,6 +156,10 @@ internal sealed class AppSession : IDisposable
         Kill();
         _automation.Dispose();
     }
+
+    /// <summary>The app is ready once the popup has its content.</summary>
+    private void WaitForPopup() => WaitFor(
+        () => Window("ATranslate")?.FindFirstDescendant(c => c.ByAutomationId("InputBox")), "the popup");
 
     private TextBox Box(string id) => Element(id).AsTextBox();
 

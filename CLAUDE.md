@@ -4,29 +4,38 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-ATranslate is a freshly scaffolded WPF desktop app (Visual Studio "WPF Application" template) with no application logic yet: `MainWindow.xaml` is an empty `Grid`, `App.xaml` has no resources, and there is no test project. The README at the repo root is empty.
+ATranslate is a WPF tray app that translates text: typed, selected in another app (Alt+D) or read from a screen region with OCR (Alt+S). The specs and design are in `openspec/changes/add-hotkey-translate/`; `decisions.md` there lists what was decided during implementation.
 
 ## Layout
 
-- `ATranslate.sln` is at the repository root; the app project is in `src/ATranslate/`.
-- Windows and user controls go in `src/ATranslate/Views/` (namespace `ATranslate.Views`). Add `ViewModels/`, `Models/` and `Services/` beside it when there is code to put in them.
-- Test projects go in `tests/`, outside the app project folder, so the SDK's default file globbing does not compile them into the app.
+- `ATranslate.sln` is at the repository root. Dependencies point inwards and a unit test checks them:
+  - `src/ATranslate.Domain` (`net8.0`): languages, hotkeys, settings, errors, screen geometry.
+  - `src/ATranslate.Application` (`net8.0`): use cases, `HotkeyController`, `TranslationCoordinator` and the ports.
+  - `src/ATranslate.Infrastructure`: Google engine, OCR, global hotkeys, selection and clipboard, `settings.json`.
+  - `src/ATranslate.Presentation`: the WPF app (`ATranslate.exe`, root namespace `ATranslate`). `Composition.cs` wires everything.
+- Tests are in `tests/`: `ATranslate.UnitTests`, `ATranslate.IntegrationTests`, `ATranslate.E2ETests`.
+- Inside `namespace ATranslate...`, `Application` means the `ATranslate.Application` namespace; write `System.Windows.Application` for the WPF type.
 
 ## Tech stack
 
-- .NET 8, `net8.0-windows`, `UseWPF` (Windows-only; building and running need the Windows Desktop runtime/SDK).
+- .NET 8; the Windows projects target `net8.0-windows10.0.19041.0` (needed for Windows OCR).
+- CommunityToolkit.Mvvm and Microsoft.Extensions.DependencyInjection. Tests use xUnit and FlaUI.
 - `Nullable` and `ImplicitUsings` are enabled.
-- Root namespace `ATranslate`; `App.xaml` starts the app through `StartupUri="Views/MainWindow.xaml"` (there is no `Main` or `OnStartup` override).
+- The app starts in `App.OnStartup` (there is no `StartupUri`). UI strings live in `Resources/Strings.resx`.
 
 ## Commands
 
 Run these from the repository root:
 
 ```sh
-dotnet build                          # Debug build -> src/ATranslate/bin/Debug/net8.0-windows/ATranslate.exe
-dotnet run --project src/ATranslate   # build and launch the window
+dotnet build                                        # Debug build
+dotnet run --project src/ATranslate.Presentation    # build and launch
 dotnet build -c Release
 ```
+
+The exe is `src/ATranslate.Presentation/bin/Debug/net8.0-windows10.0.19041.0/ATranslate.exe`. `--data-dir <folder>` replaces `%APPDATA%\ATranslate`.
+
+On Linux, set `EnableWindowsTargeting=true` to build (use Microsoft's SDK; the Ubuntu one has no WPF). Running and testing need Windows.
 
 Code style is defined in `.editorconfig` and checked during build (`Directory.Build.props`). Run `dotnet format` to fix it, or `dotnet format --verify-no-changes` to check only.
 
@@ -45,4 +54,11 @@ In all code and scripts, do not use bare numeric codes such as `1` or `2`. Decla
 
 ## Tests
 
-No tests are configured yet. If you add a test project, add it to `ATranslate.sln` and run it with `dotnet test` (one test: `dotnet test --filter "FullyQualifiedName~TestName"`).
+```sh
+powershell -NoProfile -File scripts/checks/test.unit.ps1
+powershell -NoProfile -File scripts/checks/test.integration.ps1
+powershell -NoProfile -File scripts/checks/test.e2e.ps1          # takes over keyboard, mouse and clipboard
+powershell -NoProfile -File scripts/checks/test.e2e.ps1 -Live    # also calls real Google Translate
+```
+
+One test: `dotnet test --filter "FullyQualifiedName~TestName"`. `.github/workflows/test.yml` runs all of them on every push.
