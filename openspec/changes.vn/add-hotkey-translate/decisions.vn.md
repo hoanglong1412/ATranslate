@@ -13,16 +13,17 @@ Xếp theo mức ảnh hưởng từ lớn đến nhỏ. Người review yêu c�
 
 ## Trung bình
 
-7. **Chỉ yêu cầu đã lấy được chữ mới thay yêu cầu đang chạy.** Alt+D thất bại hoặc Alt+S bị huỷ không làm dừng bản dịch đang chạy. Alt+D lần hai khi lần đầu còn đang đọc thì bị bỏ qua.
-8. **Use case chỉ lấy chữ.** Sau đó view model gọi `TranslationCoordinator`, để ô input được điền trước. Sơ đồ ở `design.md` §11 đã cập nhật.
-9. **Thêm hai thông báo lỗi.** Chụp màn hình hỏng và nhận dạng chữ hỏng được báo ra thay vì làm sập app; spec `c04` đã cập nhật.
-10. **Hotkey bị từ chối thì thoát trạng thái chờ.** Thiếu modifier hoặc trùng thì bấm chọn lại ô đó.
-11. **Vị trí popup lưu bằng pixel vật lý** và chỉ lưu sau khi người dùng kéo popup.
-12. **Blur dùng `ACCENT_ENABLE_BLURBEHIND` với lớp phủ 90%.** Acrylic bị giật khi kéo trên Windows 10. Góc vuông vì vùng blur là hình chữ nhật.
+7. Danh sách ngôn ngữ kèm app gồm mọi ngôn ngữ đích Google liệt kê ngày 2026-12-29 (249). Ngôn ngữ Google thêm sau này cần cập nhật `languages.json`.
+8. **Chỉ yêu cầu đã lấy được chữ mới thay yêu cầu đang chạy.** Alt+D thất bại hoặc Alt+S bị huỷ không làm dừng bản dịch đang chạy. Alt+D lần hai khi lần đầu còn đang đọc thì bị bỏ qua.
+9. **Use case chỉ lấy chữ.** Sau đó view model gọi `TranslationCoordinator`, để ô input được điền trước. Sơ đồ ở `design.md` §11 đã cập nhật.
+10. **Thêm hai thông báo lỗi.** Chụp màn hình hỏng và nhận dạng chữ hỏng được báo ra thay vì làm sập app; spec `c04` đã cập nhật.
+11. **Hotkey bị từ chối thì thoát trạng thái chờ.** Thiếu modifier hoặc trùng thì bấm chọn lại ô đó.
+12. **Vị trí popup lưu bằng pixel vật lý** và chỉ lưu sau khi người dùng kéo popup.
+13. **Blur dùng `ACCENT_ENABLE_BLURBEHIND` với lớp phủ 90%.** Acrylic bị giật khi kéo trên Windows 10. Góc vuông vì vùng blur là hình chữ nhật.
 
 ## Thấp
 
-13. `url` sai trong `engines.json` được báo là "không kết nối được".
-14. Kiểm tra một phiên bản duy nhất tính theo thư mục dữ liệu, để test không đụng bản đang chạy thật.
-15. Icon là hình đơn giản tự vẽ, không dùng logo của hãng.
-16. Commit từ Linux bỏ qua Git hook (`--no-verify`) vì hook cần `powershell.exe`; format và build đã được chạy tay và chạy lại trên CI.
+14. `url` sai trong `engines.json` được báo là "không kết nối được".
+15. Kiểm tra một phiên bản duy nhất tính theo thư mục dữ liệu, để test không đụng bản đang chạy thật.
+16. Icon là hình đơn giản tự vẽ, không dùng logo của hãng.
+17. Commit từ Linux bỏ qua Git hook (`--no-verify`) vì hook cần `powershell.exe`; format và build đã được chạy tay và chạy lại trên CI.

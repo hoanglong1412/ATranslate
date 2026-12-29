@@ -31,6 +31,8 @@ jobs:
       - name: Integration tests
         if: always()
         shell: powershell
+        env:
+          ATRANSLATE_LIVE: '1'
         run: powershell -NoProfile -File scripts/checks/test.integration.ps1
 
       # -Live also calls the real Google Translate, which may refuse requests from data centres.

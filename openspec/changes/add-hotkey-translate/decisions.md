@@ -13,16 +13,17 @@ Ordered from the largest effect to the smallest. The reviewer asked for unclear 
 
 ## Medium
 
-7. **Only a request that obtained text replaces the running one.** A failed Alt+D or a cancelled Alt+S leaves a running translation alone. A second Alt+D while the first is still reading is ignored.
-8. **Use cases only obtain text.** The view model then calls `TranslationCoordinator`, so the input box can be filled first. The sequence in `design.md` §11 is updated.
-9. **Two more error messages.** A failed screen capture and a failed text recognition are reported instead of ending the app; the `c04` spec is updated.
-10. **A refused hotkey ends the waiting state.** After a missing modifier or a duplicate, pick the field again.
-11. **The popup position is stored in physical pixels** and only after the user drags the popup.
-12. **Blur is `ACCENT_ENABLE_BLURBEHIND` with a 90% tint.** Acrylic lags while dragging on Windows 10. Corners are square because the blur is rectangular.
+7. The bundled language list is every target Google listed on 2026-12-29 (249). Languages Google adds later need an update of `languages.json`.
+8. **Only a request that obtained text replaces the running one.** A failed Alt+D or a cancelled Alt+S leaves a running translation alone. A second Alt+D while the first is still reading is ignored.
+9. **Use cases only obtain text.** The view model then calls `TranslationCoordinator`, so the input box can be filled first. The sequence in `design.md` §11 is updated.
+10. **Two more error messages.** A failed screen capture and a failed text recognition are reported instead of ending the app; the `c04` spec is updated.
+11. **A refused hotkey ends the waiting state.** After a missing modifier or a duplicate, pick the field again.
+12. **The popup position is stored in physical pixels** and only after the user drags the popup.
+13. **Blur is `ACCENT_ENABLE_BLURBEHIND` with a 90% tint.** Acrylic lags while dragging on Windows 10. Corners are square because the blur is rectangular.
 
 ## Low
 
-13. An unusable `url` in `engines.json` is reported as "cannot be reached".
-14. The single-instance check is per data folder, so tests do not collide with a real instance.
-15. Icons are simple original shapes, not vendor logos.
-16. Commits from Linux skip the Git hook (`--no-verify`) because it needs `powershell.exe`; the same format and build checks were run by hand and run again in CI.
+14. An unusable `url` in `engines.json` is reported as "cannot be reached".
+15. The single-instance check is per data folder, so tests do not collide with a real instance.
+16. Icons are simple original shapes, not vendor logos.
+17. Commits from Linux skip the Git hook (`--no-verify`) because it needs `powershell.exe`; the same format and build checks were run by hand and run again in CI.

@@ -62,7 +62,7 @@ public class CatalogTests
     {
         var languages = LanguageCatalog.Load();
 
-        Assert.True(languages.Count > 100);
+        Assert.True(languages.Count > 240);
         Assert.Contains(languages, l => l.Code == Language.DefaultTargetCode);
         Assert.DoesNotContain(languages, l => l.Code == Language.AutoCode);
         Assert.Equal(languages.Count, languages.Select(l => l.Code).Distinct().Count());

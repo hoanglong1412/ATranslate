@@ -64,6 +64,25 @@ public class GoogleEngineTests
         Assert.Equal(AppError.ServiceUnreachable, outcome.Error);
     }
 
+    /// <summary>Calls Google. Runs only with ATRANSLATE_LIVE=1.</summary>
+    [SkippableTheory]
+    [InlineData("yue")]
+    [InlineData("bo")]
+    [InlineData("pt-PT")]
+    [InlineData("iu-Latn")]
+    [InlineData("bm-Nkoo")]
+    public async Task LiveGoogleAcceptsTheNewerLanguageCodes(string target)
+    {
+        Skip.IfNot(Environment.GetEnvironmentVariable("ATRANSLATE_LIVE") == "1", "Live calls are off.");
+        using var http = new HttpClient();
+        var engine = new GoogleTranslateEngine(http, "https://clients5.google.com/translate_a/t", "dict-chrome-ex");
+
+        var outcome = await engine.TranslateAsync("Good morning", new LanguagePair("en", target), CancellationToken.None);
+
+        Assert.Null(outcome.Error);
+        Assert.NotEqual("Good morning", outcome.Text);
+    }
+
     private static Task<TranslationOutcome> Translate(HttpMessageHandler handler, string text, string source) =>
         new GoogleTranslateEngine(new HttpClient(handler), "http://stub/t", "dict-chrome-ex")
             .TranslateAsync(text, new LanguagePair(source, "vi"), CancellationToken.None);
