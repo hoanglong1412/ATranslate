@@ -74,27 +74,71 @@ The popup SHALL come into view when a translation is started by a hotkey.
 
 ### Requirement: Progress indication
 
-The popup SHALL show an endlessly running progress bar while a translation is in progress.
+The popup SHALL show a spinner on the Translate button and dim the old translation while a translation is in progress.
 
 #### Scenario: While translating
 - **WHEN** a translation is in progress
-- **THEN** the progress bar is running, and no "Translating..." text is shown
+- **THEN** the spinner turns, and no "Translating..." text is shown
 
 #### Scenario: Translation ends
 - **WHEN** the translation succeeds or fails
-- **THEN** the progress bar disappears
+- **THEN** the spinner disappears
 
 ### Requirement: Error box
 
-The popup SHALL show translation errors in a red box at the input box.
+The popup SHALL show translation errors in a red box above the translation.
 
 #### Scenario: Error is shown
 - **WHEN** a translation fails, for example no text is recognized or the request times out
-- **THEN** a red box at the input box says what went wrong
+- **THEN** a red box above the translation says what went wrong
 
 #### Scenario: Error is cleared
 - **WHEN** a new translation starts
 - **THEN** the previous error box disappears
+
+#### Scenario: Try again
+- **WHEN** the translation service fails and the user presses Try again
+- **THEN** the text in the input box is translated again
+
+#### Scenario: Nothing to try again
+- **WHEN** the text is too long, or no text could be read from the selection or the screen
+- **THEN** the error box has no Try again button
+
+### Requirement: Popup controls
+
+The popup SHALL have buttons to swap the languages, copy each box, turn the app on or off and select a screen region.
+
+#### Scenario: Swap languages
+- **WHEN** the source language is not auto-detect and the user presses the swap button
+- **THEN** the source and target languages change places
+
+#### Scenario: Nothing to swap
+- **WHEN** the source language is auto-detect
+- **THEN** the swap button is disabled
+
+#### Scenario: Copy
+- **WHEN** the user presses the copy button of a box that has text
+- **THEN** the text is on the clipboard and the button says so for a moment
+
+#### Scenario: Empty box
+- **WHEN** a box is empty
+- **THEN** its copy button is disabled
+
+#### Scenario: Active switch
+- **WHEN** the user presses the switch in the title bar
+- **THEN** the app changes between active and inactive
+
+#### Scenario: Region button
+- **WHEN** the app is active and the user presses the region button
+- **THEN** the selection of a screen region starts, as with its hotkey
+
+### Requirement: Popup size
+
+The popup and the settings screen SHALL open at 480 x 440 and be resizable down to 440 x 360.
+
+#### Scenario: Resize
+- **WHEN** the user drags an edge or a corner
+- **THEN** the window follows, but never below the minimum size
 
 ### Requirement: Active state in the title bar
 
@@ -130,7 +174,7 @@ The popup SHALL have an icon button that opens the settings screen.
 
 ### Requirement: Dark and light themes
 
-The popup and the settings screen SHALL have a dark and a light theme, both in a glass style.
+The popup and the settings screen SHALL have a dark and a light theme, both in a flat panel style.
 
 #### Scenario: Default theme
 - **WHEN** the user starts the app for the first time
