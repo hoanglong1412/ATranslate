@@ -151,7 +151,7 @@ Presentation ──> Application ──> Domain
 | `test.integration.ps1` | integration tests |
 | `test.e2e.ps1` | E2E; with `-Live` also the live smoke test |
 
-- Hook and CI pipelines run only format and build.
+- Hook pipelines and `on-push.yml` run only format and build; `test.yml` runs all tests on every push.
 - E2E points the Google engine `url` at a local stub server through `--data-dir`, so results are stable.
 - One live smoke test calls real Google. It and E2E run only when their script asks for them.
 - Rejected: all E2E against real Google, which can refuse requests or reword translations.
@@ -207,6 +207,7 @@ User          IHotkey          Popup            Popup       TranslateSelection  
 - The popup is shown at step 7 or step 9. The view model never calls the view.
 - **Alt+S:** steps 4-5 become: capture the screens, user drags a region, OCR returns the text.
 - **Translate button:** starts at step 3 with the text in the input box.
+- **As built:** the use case returns after step 8; the view model then calls `TranslationCoordinator`, which does steps 10-14.
 - **New request before step 13:** the older one is cancelled and its answer ignored.
 - **No answer within 10 seconds:** step 13 returns a timeout error, shown in the red box.
 

@@ -80,6 +80,15 @@ Khi không nhận diện được chữ, app SHALL báo lỗi và không dịch 
 - **THEN** hộp lỗi báo không nhận diện được chữ
 - **AND** ô input và output giữ nguyên nội dung cũ
 
+### Requirement: Reading failure
+
+Khi không chụp được màn hình hoặc không đọc được ảnh, app SHALL báo lỗi và tiếp tục chạy.
+
+#### Scenario: Capture or recognition fails
+- **WHEN** Windows không chụp được màn hình hoặc không nhận dạng được ảnh
+- **THEN** hộp lỗi cho biết bước nào bị hỏng
+- **AND** ô input và output giữ nội dung cũ
+
 ### Requirement: Screen picture stays private
 
 Ảnh chụp MUST NOT được lưu hay gửi đi đâu; chỉ chữ nhận diện được gửi đi dịch.

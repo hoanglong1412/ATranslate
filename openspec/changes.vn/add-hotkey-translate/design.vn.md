@@ -151,7 +151,7 @@ Presentation ──> Application ──> Domain
 | `test.integration.ps1` | integration test |
 | `test.e2e.ps1` | E2E; thêm `-Live` thì chạy cả smoke test gọi thật |
 
-- Pipeline của hook và CI chỉ chạy format và build.
+- Pipeline của hook và `on-push.yml` chỉ chạy format và build; `test.yml` chạy toàn bộ test ở mỗi lần push.
 - E2E trỏ `url` của engine Google vào server giả trên máy qua `--data-dir`, nên kết quả ổn định.
 - Một smoke test gọi Google thật. Nó và E2E chỉ chạy khi script tương ứng yêu cầu.
 - Loại: mọi E2E gọi Google thật, vì Google có thể từ chối hoặc đổi cách dịch.
@@ -207,6 +207,7 @@ User          IHotkey          Popup            Popup       TranslateSelection  
 - Popup hiện ra ở bước 7 hoặc bước 9. View model không bao giờ gọi view.
 - **Alt+S:** bước 4-5 đổi thành: chụp màn hình, người dùng kéo vùng, OCR trả về chữ.
 - **Nút Translate:** bắt đầu từ bước 3 với chữ trong ô input.
+- **Khi implement:** use case trả về sau bước 8; sau đó view model gọi `TranslationCoordinator` để làm các bước 10-14.
 - **Có yêu cầu mới trước bước 13:** yêu cầu cũ bị hủy, câu trả lời của nó bị bỏ qua.
 - **Quá 10 giây không trả lời:** bước 13 trả về lỗi timeout, hiện trong hộp đỏ.
 

@@ -80,6 +80,15 @@ When no text is recognized, the app SHALL show an error and translate nothing.
 - **THEN** the error box says that no text was recognized
 - **AND** the input and output boxes keep their previous content
 
+### Requirement: Reading failure
+
+When the screen cannot be captured or the picture cannot be read, the app SHALL say so and keep running.
+
+#### Scenario: Capture or recognition fails
+- **WHEN** Windows fails to capture the screen or to recognize the picture
+- **THEN** the error box says which of the two failed
+- **AND** the input and output boxes keep their previous content
+
 ### Requirement: Screen picture stays private
 
 The captured picture MUST NOT be saved or sent anywhere; only the recognized text is sent for translation.

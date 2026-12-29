@@ -180,6 +180,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "add-hotkey-translate", "add
 		openspec\changes\add-hotkey-translate\proposal.md = openspec\changes\add-hotkey-translate\proposal.md
 		openspec\changes\add-hotkey-translate\design.md = openspec\changes\add-hotkey-translate\design.md
 		openspec\changes\add-hotkey-translate\tasks.md = openspec\changes\add-hotkey-translate\tasks.md
+		openspec\changes\add-hotkey-translate\decisions.md = openspec\changes\add-hotkey-translate\decisions.md
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "changes.vn", "changes.vn", "{6C1F8D32-AE55-4A7B-82F4-3D9B7EA20518}"
@@ -189,6 +190,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "add-hotkey-translate", "add
 		openspec\changes.vn\add-hotkey-translate\proposal.vn.md = openspec\changes.vn\add-hotkey-translate\proposal.vn.md
 		openspec\changes.vn\add-hotkey-translate\design.vn.md = openspec\changes.vn\add-hotkey-translate\design.vn.md
 		openspec\changes.vn\add-hotkey-translate\tasks.vn.md = openspec\changes.vn\add-hotkey-translate\tasks.vn.md
+		openspec\changes.vn\add-hotkey-translate\decisions.vn.md = openspec\changes.vn\add-hotkey-translate\decisions.vn.md
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "specs", "specs", "{8E31AF54-C077-4C9D-A416-5FBD90C4273A}"
