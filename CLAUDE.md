@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ATranslate is a WPF tray app that translates text: typed, selected in another app (Alt+D) or read from a screen region with OCR (Alt+S). The specs are in `openspec/specs/`. The design of the first change is in `openspec/changes/archive/2026-12-30-add-hotkey-translate/`; `decisions.md` there lists what was decided during implementation.
 
+`llmwiki/README.md` indexes notes on how the code works, where to change it and how to test it. Read the page that fits the task, and update it when your change makes it wrong.
+
 ## Layout
 
 - `ATranslate.sln` is at the repository root. Dependencies point inwards and a unit test checks them:
