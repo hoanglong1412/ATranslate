@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Interop;
 using ATranslate.Application;
 using ATranslate.Domain;
 using ATranslate.Services;
@@ -16,8 +17,12 @@ public partial class PopupWindow : Window
     // The window already has a transparent margin for its shadow.
     private const int DefaultMargin = 0;
 
+    private const int EnterSizeMove = 0x0231;  // WM_ENTERSIZEMOVE: the user starts to move or resize.
+    private const int ExitSizeMove = 0x0232;   // WM_EXITSIZEMOVE: the user has finished.
+
     private readonly SettingsSession _settings;
     private bool _placed;
+    private PixelRect? _boundsBeforeMove;
 
     public PopupWindow(PopupViewModel viewModel, SettingsSession settings)
     {
@@ -53,6 +58,12 @@ public partial class PopupWindow : Window
         NativeWindow.BringToFront(this);
     }
 
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        HwndSource.FromHwnd(NativeWindow.Handle(this)).AddHook(OnWindowMessage);
+    }
+
     protected override void OnClosing(CancelEventArgs e)
     {
         base.OnClosing(e);
@@ -82,12 +93,28 @@ public partial class PopupWindow : Window
 
     private void OnDrag(object sender, MouseButtonEventArgs e)
     {
-        var before = NativeWindow.Bounds(this);
+        // A window that cannot be resized is not snapped or maximized by Windows while it is dragged.
+        ResizeMode = ResizeMode.NoResize;
         DragMove();  // Returns when the mouse button is released.
-        var after = NativeWindow.Bounds(this);
-        if (after != before)
+        ResizeMode = ResizeMode.CanResize;
+    }
+
+    /// <summary>Saves the position after a move, and after a resize that moved the top-left corner.</summary>
+    private IntPtr OnWindowMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (message == EnterSizeMove)
         {
-            _settings.Update(s => s with { PopupPosition = new ScreenPoint(after.X, after.Y) });
+            _boundsBeforeMove = NativeWindow.Bounds(this);
         }
+        else if (message == ExitSizeMove && _boundsBeforeMove is { } before)
+        {
+            var after = NativeWindow.Bounds(this);
+            if (after.X != before.X || after.Y != before.Y)
+            {
+                _settings.Update(s => s with { PopupPosition = new ScreenPoint(after.X, after.Y) });
+            }
+        }
+
+        return IntPtr.Zero;
     }
 }

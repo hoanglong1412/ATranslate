@@ -177,4 +177,59 @@ public class PopupViewModelTests
 
         Assert.Equal(AppTheme.Light, popup.Store.Saved.Theme);
     }
+
+    [Fact]
+    public void SwapExchangesTheLanguagesButNotWithAutoDetect()
+    {
+        var popup = new Popup();
+
+        popup.ViewModel.SwapCommand.Execute(null);
+
+        Assert.Equal(("vi", "en"), (popup.ViewModel.SourceLanguage, popup.ViewModel.TargetLanguage));
+        Assert.Equal("vi", popup.Store.Saved.SourceLanguage);
+
+        popup.ViewModel.SourceLanguage = Language.AutoCode;
+
+        Assert.False(popup.ViewModel.SwapCommand.CanExecute(null));
+    }
+
+    [Theory]
+    [InlineData(AppError.ServiceUnreachable, true)]
+    [InlineData(AppError.TextTooLong, false)]
+    public async Task RetryIsOfferedOnlyWhenTranslatingAgainCanHelp(AppError error, bool offered)
+    {
+        var popup = new Popup();
+        popup.ViewModel.InputText = "a";
+        popup.Engine.Reply = _ => TranslationOutcome.Failure(error);
+
+        await popup.ViewModel.TranslateCommand.ExecuteAsync(null);
+
+        Assert.Equal(offered, popup.ViewModel.CanRetry);
+    }
+
+    [Fact]
+    public async Task ACaptureErrorOffersNoRetry()
+    {
+        var popup = new Popup();
+        popup.Selection.Result = TextCapture.Failed(AppError.NoSelectedText);
+
+        await popup.ViewModel.TranslateSelectionAsync();
+
+        Assert.False(popup.ViewModel.CanRetry);
+    }
+
+    [Fact]
+    public void TheSwitchTurnsTheAppOffAndOn()
+    {
+        var popup = new Popup();
+
+        popup.ViewModel.ToggleActiveCommand.Execute(null);
+
+        Assert.False(popup.ViewModel.IsActive);
+        Assert.False(popup.ViewModel.RegionCommand.CanExecute(null));
+
+        popup.ViewModel.ToggleActiveCommand.Execute(null);
+
+        Assert.True(popup.ViewModel.IsActive);
+    }
 }

@@ -14,7 +14,13 @@ public partial class SettingsWindow : Window
         InitializeComponent();
         DataContext = _viewModel = viewModel;
         CloseButton.Click += (_, _) => Close();
-        TitleBar.MouseLeftButtonDown += (_, _) => DragMove();
+        TitleBar.MouseLeftButtonDown += (_, _) =>
+        {
+            // A window that cannot be resized is not snapped or maximized by Windows while it is dragged.
+            ResizeMode = ResizeMode.NoResize;
+            DragMove();
+            ResizeMode = ResizeMode.CanResize;
+        };
         Deactivated += (_, _) => _viewModel.CancelPick();
         Closed += (_, _) => _viewModel.CancelPick();
     }

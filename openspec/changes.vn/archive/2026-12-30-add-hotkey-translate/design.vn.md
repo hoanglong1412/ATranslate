@@ -109,7 +109,7 @@ Presentation ──> Application ──> Domain
 - **Nút:** nút trên tiêu đề lấy từ danh sách trong view model: icon, khóa tooltip, command. Loại: nút cố định trong XAML.
 - **Theme:** mỗi theme là một resource dictionary cùng bộ key. View dùng `DynamicResource`. Có test so bộ key.
 - **Đa ngôn ngữ:** mọi chữ giao diện nằm trong `.resx`, đọc qua một service. Hiện chỉ có tiếng Anh.
-- **Kính mờ:** nền bo góc gần đục (94%), có ánh sáng vẽ bên trong cửa sổ và bóng đổ; không blur. Windows 10 không blur được sau góc bo, và chủ dự án (dùng Windows 10) chọn góc bo. Loại: blur với cửa sổ vuông; backdrop của Windows 11, không có ở đây.
+- **Khung:** đục hoàn toàn, góc bo 8 px và bóng đổ, theo file thiết kế HTML; không blur, vì Windows 10 không blur được sau góc bo. Loại: lớp phủ trong mờ, làm chữ phía sau lộ qua.
 
 ### 7. Hotkeys, tray and single instance
 
@@ -219,7 +219,7 @@ User          IHotkey          Popup            Popup       TranslateSelection  
 | Có app không hỗ trợ cả UI Automation lẫn Ctrl+Insert | hộp lỗi; sau này thêm luật riêng từng app | spike: Notepad, Edge, Chrome, Word, Terminal, VS Code |
 | Trả clipboard bị mất định dạng đặc biệt | dùng UI Automation trước, ít khi phải trả | spike với chữ, ảnh, file |
 | Alt+D có thể không tới khi đang ở cửa sổ admin | xác minh trước khi làm thông báo | spike |
-| Chữ phía sau lộ qua lớp kính | lớp phủ 94% | xem cả hai theme trên nền nhiều chữ |
+| Khó đọc điều khiển ở một theme | lấy màu theo file HTML | so ảnh chụp cả hai theme với file đó |
 | Chọn lệch vùng khi các màn hình khác DPI | tính theo pixel thật | unit test với bố cục màn hình giả lập |
 | Chữ nhỏ đọc kém | phóng to vùng trước khi OCR | ảnh mẫu |
 | Ảnh lớn hơn 10.000 px | thu nhỏ lại | unit test |

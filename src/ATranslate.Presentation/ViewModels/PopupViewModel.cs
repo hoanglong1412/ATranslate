@@ -31,6 +31,10 @@ public sealed partial class PopupViewModel : ObservableObject
     [ObservableProperty]
     private bool _isBusy;
 
+    /// <summary>True while the shown error is one that translating again may fix.</summary>
+    [ObservableProperty]
+    private bool _canRetry;
+
     [ObservableProperty]
     private bool _isPinned;
 
@@ -52,6 +56,11 @@ public sealed partial class PopupViewModel : ObservableObject
         SourceLanguages = [new Language(Language.AutoCode, Strings.Get("AutoDetect")), .. languages];
 
         TranslateCommand = new AsyncRelayCommand(TranslateInputAsync, () => IsActive, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+
+        SwapCommand = new RelayCommand(Swap, () => SourceLanguage != Language.AutoCode);
+        ToggleActiveCommand = new RelayCommand(hotkeys.Toggle);
+        RegionCommand = new AsyncRelayCommand(TranslateRegionAsync, () => IsActive, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+        RetryCommand = new AsyncRelayCommand(TranslateInputAsync, () => IsActive, AsyncRelayCommandOptions.AllowConcurrentExecutions);
 
         _pinButton = new HeaderButton("PinButton", "IconPin", "Pin", new RelayCommand(() => IsPinned = !IsPinned));
         _themeButton = new HeaderButton("ThemeButton", IconFor(settings.Current.Theme), "Theme", new RelayCommand(SwitchTheme));
@@ -79,6 +88,14 @@ public sealed partial class PopupViewModel : ObservableObject
 
     public IAsyncRelayCommand TranslateCommand { get; }
 
+    public IRelayCommand SwapCommand { get; }
+
+    public IRelayCommand ToggleActiveCommand { get; }
+
+    public IAsyncRelayCommand RegionCommand { get; }
+
+    public IAsyncRelayCommand RetryCommand { get; }
+
     public bool IsActive => _hotkeys.IsActive;
 
     public string StateText => Strings.Get(IsActive ? "StateActive" : "StateInactive");
@@ -92,6 +109,7 @@ public sealed partial class PopupViewModel : ObservableObject
             {
                 _settings.Update(s => s with { SourceLanguage = value });
                 OnPropertyChanged();
+                SwapCommand.NotifyCanExecuteChanged();
             }
         }
     }
@@ -132,6 +150,7 @@ public sealed partial class PopupViewModel : ObservableObject
     {
         if (capture.Error is { } error)
         {
+            CanRetry = false;
             ErrorMessage = Strings.For(error);
             ShowRequested?.Invoke(this, EventArgs.Empty);
         }
@@ -149,6 +168,7 @@ public sealed partial class PopupViewModel : ObservableObject
     private async Task TranslateAsync()
     {
         ErrorMessage = null;
+        CanRetry = false;
         IsBusy = true;
         var outcome = await _coordinator.TranslateAsync(InputText, new LanguagePair(SourceLanguage, TargetLanguage));
         if (outcome is null)
@@ -161,12 +181,21 @@ public sealed partial class PopupViewModel : ObservableObject
         if (outcome.Error is { } error)
         {
             OutputText = "";
+            CanRetry = error != AppError.TextTooLong;
             ErrorMessage = Strings.For(error);
         }
         else
         {
             OutputText = outcome.Text ?? "";
         }
+    }
+
+    private void Swap()
+    {
+        var (source, target) = (SourceLanguage, TargetLanguage);
+        _settings.Update(s => s with { SourceLanguage = target, TargetLanguage = source });
+        OnPropertyChanged(nameof(SourceLanguage));
+        OnPropertyChanged(nameof(TargetLanguage));
     }
 
     private void SwitchTheme()
@@ -187,5 +216,7 @@ public sealed partial class PopupViewModel : ObservableObject
         OnPropertyChanged(nameof(IsActive));
         OnPropertyChanged(nameof(StateText));
         TranslateCommand.NotifyCanExecuteChanged();
+        RegionCommand.NotifyCanExecuteChanged();
+        RetryCommand.NotifyCanExecuteChanged();
     }
 }

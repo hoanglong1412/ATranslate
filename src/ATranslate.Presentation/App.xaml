@@ -6,8 +6,9 @@
             <ResourceDictionary.MergedDictionaries>
                 <!-- The first entry is the theme; ThemeService replaces it. -->
                 <ResourceDictionary Source="Themes/Dark.xaml" />
-                <ResourceDictionary Source="Themes/Controls.xaml" />
+                <!-- Before Controls.xaml, whose styles use the icons. -->
                 <ResourceDictionary Source="Resources/Icons.xaml" />
+                <ResourceDictionary Source="Themes/Controls.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

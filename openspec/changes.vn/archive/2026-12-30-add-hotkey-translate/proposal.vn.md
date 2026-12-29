@@ -31,11 +31,11 @@
 **Popup**
 
 15. Popup là cửa sổ rời; ô input và output sửa được.
-16. Có chọn ngôn ngữ, nút Translate, thanh tiến trình và hộp đỏ báo lỗi.
+16. Có chọn ngôn ngữ, nút Translate, vòng quay chờ và hộp đỏ báo lỗi.
 17. Có nút ghim lên trên, nút đổi theme và nút mở cài đặt.
 18. Popup mở ở góc dưới phải màn hình chính, không theo chuột; vị trí đã di chuyển được giữ.
 19. Nút đóng ẩn popup xuống khay; menu khay có Show và Exit.
-20. Popup và màn hình cài đặt có theme dark và light, kiểu glass.
+20. Popup và màn hình cài đặt có theme dark và light, kiểu khung phẳng.
 
 **Cài đặt**
 

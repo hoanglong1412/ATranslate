@@ -109,7 +109,7 @@ Presentation ──> Application ──> Domain
 - **Buttons:** header buttons come from a list in the view model: icon, tooltip key, command. Rejected: fixed XAML buttons.
 - **Themes:** each theme is one resource dictionary with the same keys. Views use `DynamicResource`. A test compares the keys.
 - **Languages:** every UI string lives in `.resx` and is read through one localization service. English only for now.
-- **Glass:** rounded, nearly opaque tint (94%) with light drawn inside the window and a shadow; no blur. Windows 10 cannot blur behind rounded corners, and the owner (on Windows 10) chose the corners. Rejected: blur behind a square window; Windows 11 backdrop, unavailable here.
+- **Panel:** opaque, 8 px corners and a shadow, after the HTML design; no blur, since Windows 10 cannot blur behind rounded corners. Rejected: a translucent tint, which lets text behind the window show through.
 
 ### 7. Hotkeys, tray and single instance
 
@@ -219,7 +219,7 @@ User          IHotkey          Popup            Popup       TranslateSelection  
 | Some apps support neither UI Automation nor Ctrl+Insert | error box; add a per-app rule later | spike: Notepad, Edge, Chrome, Word, Terminal, VS Code |
 | Clipboard restore loses special formats | UI Automation first, so restore is rarely needed | spike with text, image and files |
 | Alt+D may not arrive over an administrator window | verify before building the message | spike |
-| Text behind the window shows through the glass | tint of 94% | look at both themes over a busy background |
+| Controls are hard to read in one theme | colors taken from the HTML design | compare screenshots of both themes with it |
 | Wrong region on mixed-DPI screens | physical pixels everywhere | unit test with simulated screen layouts |
 | Small text is read badly | enlarge the region before OCR | sample images |
 | Picture larger than 10,000 px | scale it down | unit test |

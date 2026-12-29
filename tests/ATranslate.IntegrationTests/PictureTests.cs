@@ -94,7 +94,7 @@ public class IconTests
             new Uri("/ATranslate;component/Resources/Icons.xaml", UriKind.Relative));
         const int cell = 64;
         var keys = icons.Keys.Cast<string>().Order().ToList();
-        Assert.Equal(9, keys.Count);
+        Assert.Equal(15, keys.Count);
 
         var visual = new DrawingVisual();
         using (var drawing = visual.RenderOpen())
@@ -104,7 +104,7 @@ public class IconTests
             {
                 drawing.PushTransform(new TranslateTransform((i * cell) + 8, 8));
                 drawing.PushTransform(new ScaleTransform(2, 2));
-                drawing.DrawGeometry(Brushes.Black, null, (Geometry)icons[keys[i]]!);
+                drawing.DrawGeometry(null, new Pen(Brushes.Black, 1.7), (Geometry)icons[keys[i]]!);  // 1.7: the stroke the Icon style uses
                 drawing.Pop();
                 drawing.Pop();
             }
