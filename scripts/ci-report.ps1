@@ -10,6 +10,11 @@ param(
 )
 
 . "$PSScriptRoot\lib\constants.ps1"
+
+# The longest annotation message GitHub keeps.
+$PartLength = 4000
+# Pictures are made smaller so that they need few parts.
+$MaximumWidth = 320
 Set-Location "$PSScriptRoot\.."
 
 # Workflow commands are one line: encode the characters they reserve.
@@ -41,15 +46,22 @@ if ($Pictures) {
     Add-Type -AssemblyName System.Drawing
     $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
     $options = New-Object System.Drawing.Imaging.EncoderParameters 1
-    $options.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), ([long] 55)
+    $options.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), ([long] 50)
     foreach ($name in $Pictures.Split(',')) {
         $path = Join-Path $env:ATRANSLATE_SHOTS "$name.png"
         if (-not (Test-Path $path)) { continue }
         $image = [System.Drawing.Image]::FromFile($path)
+        $scale = [Math]::Min(1.0, $MaximumWidth / $image.Width)
+        $small = New-Object System.Drawing.Bitmap $image, ([int] ($image.Width * $scale)), ([int] ($image.Height * $scale))
         $stream = New-Object System.IO.MemoryStream
-        $image.Save($stream, $codec, $options)
+        $small.Save($stream, $codec, $options)
+        $small.Dispose()
         $image.Dispose()
-        Write-Output "::notice title=picture $name::$([Convert]::ToBase64String($stream.ToArray()))"
+        $text = [Convert]::ToBase64String($stream.ToArray())
+        for ($part = 0; $part * $PartLength -lt $text.Length; $part++) {
+            $piece = $text.Substring($part * $PartLength, [Math]::Min($PartLength, $text.Length - $part * $PartLength))
+            Write-Output "::notice title=picture $name $part::$piece"
+        }
     }
 }
 
