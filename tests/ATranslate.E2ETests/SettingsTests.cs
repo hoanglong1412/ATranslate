@@ -1,4 +1,5 @@
-﻿using FlaUI.Core.AutomationElements;
+﻿using System.Runtime.InteropServices;
+using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Input;
 using FlaUI.Core.WindowsAPI;
 
@@ -17,7 +18,7 @@ public sealed class SettingsTests : IDisposable
         var settings = Open(app);
         app.Screenshot("dark-settings", settings);
         Assert.False(app.Element("gpt", settings).IsEnabled);
-        Assert.False(app.Popup.IsEnabled);
+        Assert.False(IsWindowEnabled(app.Popup.Properties.NativeWindowHandle.Value));
 
         Pick(app, settings, "TranslateSelectionField");
         Keyboard.TypeSimultaneously(VirtualKeyShort.SHIFT, VirtualKeyShort.KEY_D);
@@ -68,6 +69,9 @@ public sealed class SettingsTests : IDisposable
         app.Restart();
         app.Screenshot("light-empty");
     }
+
+    [DllImport("user32.dll")]
+    private static extern bool IsWindowEnabled(IntPtr window);
 
     private static void PressNewKey()
     {

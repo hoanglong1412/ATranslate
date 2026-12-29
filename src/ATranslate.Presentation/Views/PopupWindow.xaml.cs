@@ -43,7 +43,8 @@ public partial class PopupWindow : Window
         if (_placed && !Topmost)
         {
             // Raises the window even when Windows refuses to give it the focus.
-            Topmost = true;
+            // SetCurrentValue keeps the binding to the pin button; assigning Topmost would remove it.
+            SetCurrentValue(TopmostProperty, true);
             SetCurrentValue(TopmostProperty, false);
         }
 

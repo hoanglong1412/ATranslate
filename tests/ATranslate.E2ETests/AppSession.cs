@@ -65,8 +65,22 @@ internal sealed class AppSession : IDisposable
 
     public IEnumerable<AutomationElement> Windows() => _automation.GetDesktop().FindAllChildren(c => c.ByProcessId(Process.Id));
 
-    public AutomationElement Element(string id, AutomationElement? root = null) =>
-        WaitFor(() => (root ?? Popup).FindFirstDescendant(c => c.ByAutomationId(id)), id);
+    public AutomationElement Element(string id, AutomationElement? root = null)
+    {
+        try
+        {
+            // The popup is looked up again on every try: an element taken while the window
+            // was still being built can stay without children.
+            return WaitFor(() => (root ?? Window("ATranslate") ?? Popup).FindFirstDescendant(c => c.ByAutomationId(id)), id);
+        }
+        catch (TimeoutException e)
+        {
+            var seen = string.Join(" | ", Windows().Select(w =>
+                $"'{w.Properties.Name.ValueOrDefault}' {w.Properties.ClassName.ValueOrDefault} " +
+                string.Join(",", w.FindAllDescendants().Select(d => d.Properties.AutomationId.ValueOrDefault))));
+            throw new TimeoutException($"{e.Message}. Windows: {seen}", e);
+        }
+    }
 
     public void Click(string id, AutomationElement? root = null) => Element(id, root).AsButton().Invoke();
 

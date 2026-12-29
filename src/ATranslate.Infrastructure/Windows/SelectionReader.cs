@@ -30,7 +30,8 @@ public sealed class SelectionReader(IElevationDetector elevation) : ISelectionRe
     private static readonly TimeSpan _copyTimeout = TimeSpan.FromMilliseconds(600);
     private static readonly TimeSpan _poll = TimeSpan.FromMilliseconds(20);
 
-    private readonly HwndSource _clipboardOwner = new(new HwndSourceParameters("ATranslate.Clipboard"));
+    // Restoring the clipboard needs an owner window. WindowStyle 0 keeps it invisible.
+    private readonly HwndSource _clipboardOwner = new(new HwndSourceParameters("ATranslate.Clipboard") { WindowStyle = 0 });
 
     public async Task<TextCapture> ReadAsync(CancellationToken cancellationToken)
     {
