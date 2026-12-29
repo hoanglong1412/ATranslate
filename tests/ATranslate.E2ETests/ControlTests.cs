@@ -22,7 +22,7 @@ public sealed class ControlTests : IDisposable
         AppSession.Until(() => other.Run(_ => System.Windows.Forms.Clipboard.GetText()) == "copy me", "the clipboard");
 
         app.Click("SwapButton");
-        AppSession.Until(() => File.ReadAllText(app.SettingsFile).Contains("\"vi\""), "the swapped languages");
+        AppSession.Until(() => File.Exists(app.SettingsFile) && File.ReadAllText(app.SettingsFile).Contains("\"vi\""), "the swapped languages");
     }
 
     [Fact]
