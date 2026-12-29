@@ -71,11 +71,18 @@ public sealed class RegionTests : IDisposable
         Assert.Equal(expected, app.Input);
     }
 
+    /// <summary>
+    /// Uses Ctrl+Shift+S: Windows closes an open menu as soon as Alt goes down, before Alt+S is complete.
+    /// </summary>
     [SkippableFact]
     public void AnOpenMenuStaysInTheFrozenPicture()
     {
         Skip.IfNot(WindowsOcr.IsRecognizerInstalled, "The English OCR recognizer is not installed on this machine.");
-        using var app = new AppSession(_server.Url);
+        var folder = Directory.CreateTempSubdirectory("atranslate-e2e-").FullName;
+        File.WriteAllText(
+            Path.Combine(folder, "settings.json"),
+            """{"version":1,"regionHotkey":{"modifiers":"Control, Shift","key":83}}""");
+        using var app = new AppSession(_server.Url, folder);
         using var helper = new Helper(() => Helper.Picture());
         var menu = helper.Run(form =>
         {
@@ -90,7 +97,8 @@ public sealed class RegionTests : IDisposable
         });
         var area = helper.Run(_ => menu.Bounds);
 
-        Drag(app, area);
+        Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.SHIFT, VirtualKeyShort.KEY_S);
+        DragOverlay(app, area);
 
         app.ExpectOutput(StubServer.Prefix + "Open the window");
         helper.Run(_ => menu.Dispose());
@@ -125,6 +133,11 @@ public sealed class RegionTests : IDisposable
     private static void Drag(AppSession app, System.Drawing.Rectangle area)
     {
         AppSession.AltS();
+        DragOverlay(app, area);
+    }
+
+    private static void DragOverlay(AppSession app, System.Drawing.Rectangle area)
+    {
         AppSession.Until(() => app.Window(Overlay) is not null, "the overlay");
         Thread.Sleep(500);
         Mouse.Drag(
