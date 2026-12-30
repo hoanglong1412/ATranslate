@@ -56,6 +56,10 @@ The popup SHALL show source and target language selectors and a Translate button
 - **WHEN** the app is active, the input box has text and the user presses Translate
 - **THEN** that text is translated and the result appears in the output box
 
+#### Scenario: Translate with the keyboard
+- **WHEN** the app is active, the input box has the focus and the user presses Ctrl+Enter
+- **THEN** the text is translated as if the user had pressed Translate, and no line is added
+
 #### Scenario: Empty input
 - **WHEN** the input box is empty and the user presses Translate
 - **THEN** nothing is translated and no error is shown
@@ -205,11 +209,15 @@ Closing the popup SHALL hide it and leave the app running in the system tray.
 
 ### Requirement: Tray icon
 
-The app SHALL show a tray icon that indicates whether the app is active or inactive.
+The app SHALL show a tray icon that indicates whether the app is active or inactive, drawn for a dark or a light taskbar.
 
 #### Scenario: State on the icon
 - **WHEN** the app switches between active and inactive
 - **THEN** the tray icon changes to match the new state
+
+#### Scenario: Taskbar theme
+- **WHEN** Windows switches the taskbar between dark and light
+- **THEN** the tray icon changes to the one drawn for that taskbar
 
 #### Scenario: Show from the menu
 - **WHEN** the user chooses Show in the tray menu

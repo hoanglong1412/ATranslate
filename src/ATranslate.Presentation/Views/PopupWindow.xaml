@@ -115,7 +115,11 @@
                 <Grid>
                     <TextBox Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
                              AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
-                             AutomationProperties.AutomationId="InputBox" />
+                             AutomationProperties.AutomationId="InputBox">
+                        <TextBox.InputBindings>
+                            <KeyBinding Modifiers="Control" Key="Return" Command="{Binding TranslateCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                     <TextBlock Text="{s:Str InputPlaceholder}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource Placeholder}">

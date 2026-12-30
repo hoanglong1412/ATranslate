@@ -54,6 +54,7 @@ Paths are under `src/`.
 | `Services/` (other) | Tray icon, theme, strings, converters, single instance, Win32 window calls |
 | `Themes/Controls.xaml`, `Dark.xaml`, `Light.xaml` | Styles; one colour dictionary per theme |
 | `Resources/Icons.xaml`, `Strings.resx` | Line icons and all UI text |
+| `Resources/AppIcons/` | The exe icon and the tray icons, one per taskbar theme and state |
 | `Config/engines.json` | Engine list, copied beside the exe |
 
 ## Flows

@@ -51,7 +51,7 @@ Mặc định dịch từ tiếng Anh sang tiếng Việt.
 
 1. Gõ hoặc dán vào ô trên.
 2. Chọn ngôn ngữ nguồn và đích.
-3. Bấm **Translate**. Bản dịch hiện ở ô dưới.
+3. Bấm **Translate** hoặc Ctrl+Enter. Bản dịch hiện ở ô dưới.
 
 Nút đảo (⇄) đổi chỗ hai ngôn ngữ, đưa bản dịch lên ô nhập và dịch ngay. Nút bị mờ khi nguồn là **Auto-detect**, khi đang dịch và khi app đang tắt.
 
@@ -100,7 +100,7 @@ Khi app đang tắt, chỉ còn Alt+Q hoạt động; nút Translate và nút ch
 
 ## Biểu tượng khay hệ thống
 
-Biểu tượng màu xanh khi app bật, màu xám khi tắt. Nhấp đúp để mở popup. Chuột phải để chọn **Show** hoặc **Exit**. Mở app thêm lần nữa cũng làm popup hiện ra.
+Biểu tượng là chữ "A" của ATranslate: có màu khi app bật, màu xám khi tắt, có bản riêng cho taskbar tối và sáng. Nhấp đúp để mở popup. Chuột phải để chọn **Show** hoặc **Exit**. Mở app thêm lần nữa cũng làm popup hiện ra.
 
 ## Cài đặt trong app
 

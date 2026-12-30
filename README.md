@@ -51,7 +51,7 @@ The default direction is English to Vietnamese.
 
 1. Type or paste into the top box.
 2. Pick the source and target languages.
-3. Press **Translate**. The translation appears in the bottom box.
+3. Press **Translate** or Ctrl+Enter. The translation appears in the bottom box.
 
 The swap button (⇄) exchanges the two languages, moves the translation into the input box and translates it at once. It is disabled while the source is **Auto-detect**, while translating and while the app is inactive.
 
@@ -100,7 +100,7 @@ While the app is off, only Alt+Q works and the Translate and region buttons are 
 
 ## Tray icon
 
-The icon is blue while the app is on and grey while it is off. Double-click it to show the popup. Right-click it for **Show** and **Exit**. Starting the app again also shows the popup.
+The icon is the ATranslate "A": coloured while the app is on and grey while it is off, with a variant for a dark and for a light taskbar. Double-click it to show the popup. Right-click it for **Show** and **Exit**. Starting the app again also shows the popup.
 
 ## Settings
 

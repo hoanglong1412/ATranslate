@@ -10,6 +10,7 @@ The full requirements are in `openspec/specs/`. These are intended, so do not "f
 - **Try again** appears for translation errors except `TextTooLong`. Capture errors (selection, screen, OCR) have none.
 - A translation error clears the output box.
 - An empty input does nothing.
+- Ctrl+Enter in the input box does what the Translate button does; Enter alone adds a line.
 - Closing hides to the tray; only the tray menu exits.
 - The popup position is saved only after the user moves it. Pin and the active state are not saved.
 

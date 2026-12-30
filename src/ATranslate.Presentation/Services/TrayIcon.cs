@@ -1,5 +1,5 @@
-﻿using System.Runtime.InteropServices;
-using ATranslate.Domain;
+﻿using ATranslate.Domain;
+using Microsoft.Win32;
 using Drawing = System.Drawing;
 using Forms = System.Windows.Forms;
 
@@ -8,12 +8,19 @@ namespace ATranslate.Services;
 /// <summary>The tray icon, its menu and its notifications.</summary>
 public sealed class TrayIcon : IDisposable
 {
-    private const int IconSize = 32;
+    private const string PersonalizeKey = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
+    private const string TaskbarThemeValue = "SystemUsesLightTheme";
+    private const int LightTaskbar = 1;                  // SystemUsesLightTheme: 1 = light, 0 = dark
     private const int NotificationMilliseconds = 5000;
 
     private readonly Forms.NotifyIcon _icon = new();
-    private readonly Drawing.Icon _active = Draw(Drawing.Color.FromArgb(0x2F, 0x81, 0xF7));
-    private readonly Drawing.Icon _inactive = Draw(Drawing.Color.FromArgb(0x80, 0x80, 0x80));
+
+    // "dark" and "light" name the taskbar the icon is drawn for.
+    private readonly Drawing.Icon _darkActive = Load("tray-dark.ico");
+    private readonly Drawing.Icon _darkInactive = Load("tray-dark-paused.ico");
+    private readonly Drawing.Icon _lightActive = Load("tray-light.ico");
+    private readonly Drawing.Icon _lightInactive = Load("tray-light-paused.ico");
+    private bool _isActive = true;
 
     public TrayIcon()
     {
@@ -24,6 +31,7 @@ public sealed class TrayIcon : IDisposable
         _icon.DoubleClick += (_, _) => ShowRequested?.Invoke(this, EventArgs.Empty);
         SetActive(true);
         _icon.Visible = true;
+        SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
     }
 
     public event EventHandler? ShowRequested;
@@ -32,7 +40,8 @@ public sealed class TrayIcon : IDisposable
 
     public void SetActive(bool active)
     {
-        _icon.Icon = active ? _active : _inactive;
+        _isActive = active;
+        ShowIcon();
         _icon.Text = $"{Strings.Get("AppName")} - {Strings.Get(active ? "StateActive" : "StateInactive")}";
     }
 
@@ -44,46 +53,33 @@ public sealed class TrayIcon : IDisposable
 
     public void Dispose()
     {
+        // A static event: without this the tray icon would never be collected.
+        SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
         _icon.Visible = false;
         _icon.Dispose();
-        _active.Dispose();
-        _inactive.Dispose();
+        _darkActive.Dispose();
+        _darkInactive.Dispose();
+        _lightActive.Dispose();
+        _lightInactive.Dispose();
     }
 
-    /// <summary>A round badge with the letter A, in the colour of the state.</summary>
-    internal static Drawing.Icon Draw(Drawing.Color colour)
+    /// <summary>Reads the frame of an embedded .ico file that fits the tray at the current scale.</summary>
+    private static Drawing.Icon Load(string name)
     {
-        using var bitmap = DrawBitmap(colour);
-        var handle = bitmap.GetHicon();
-        try
-        {
-            using var borrowed = Drawing.Icon.FromHandle(handle);
-            return (Drawing.Icon)borrowed.Clone();
-        }
-        finally
-        {
-            DestroyIcon(handle);
-        }
+        using var stream = typeof(TrayIcon).Assembly.GetManifestResourceStream(name)
+            ?? throw new InvalidOperationException("Missing embedded icon: " + name);
+        return new Drawing.Icon(stream, Forms.SystemInformation.SmallIconSize);
     }
 
-    private static Drawing.Bitmap DrawBitmap(Drawing.Color colour)
+    private static bool IsTaskbarLight() => Registry.GetValue(PersonalizeKey, TaskbarThemeValue, null) is LightTaskbar;
+
+    private void OnPreferenceChanged(object sender, UserPreferenceChangedEventArgs e) => ShowIcon();
+
+    private void ShowIcon()
     {
-        var bitmap = new Drawing.Bitmap(IconSize, IconSize);
-        using var graphics = Drawing.Graphics.FromImage(bitmap);
-        graphics.SmoothingMode = Drawing.Drawing2D.SmoothingMode.AntiAlias;
-        graphics.TextRenderingHint = Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-        using var fill = new Drawing.SolidBrush(colour);
-        graphics.FillEllipse(fill, 1, 1, IconSize - 2, IconSize - 2);
-        using var font = new Drawing.Font("Segoe UI", 18, Drawing.FontStyle.Bold, Drawing.GraphicsUnit.Pixel);
-        using var format = new Drawing.StringFormat
-        {
-            Alignment = Drawing.StringAlignment.Center,
-            LineAlignment = Drawing.StringAlignment.Center,
-        };
-        graphics.DrawString("A", font, Drawing.Brushes.White, new Drawing.RectangleF(0, 0, IconSize, IconSize), format);
-        return bitmap;
+        var light = IsTaskbarLight();
+        _icon.Icon = _isActive
+            ? light ? _lightActive : _darkActive
+            : light ? _lightInactive : _darkInactive;
     }
-
-    [DllImport("user32.dll")]
-    private static extern bool DestroyIcon(IntPtr icon);
 }
