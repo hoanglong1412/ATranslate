@@ -111,9 +111,14 @@ The popup SHALL have buttons to swap the languages, copy each box, turn the app 
 #### Scenario: Swap languages
 - **WHEN** the source language is not auto-detect and the user presses the swap button
 - **THEN** the source and target languages change places
+- **AND** a translation in the output box moves to the input box and is translated at once
+
+#### Scenario: Swap without a translation
+- **WHEN** the output box is empty and the user presses the swap button
+- **THEN** only the languages change places and the input text stays
 
 #### Scenario: Nothing to swap
-- **WHEN** the source language is auto-detect
+- **WHEN** the source language is auto-detect, a translation is in progress or the app is inactive
 - **THEN** the swap button is disabled
 
 #### Scenario: Copy

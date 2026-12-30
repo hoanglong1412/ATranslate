@@ -132,7 +132,7 @@
 
             <Border Grid.Row="2" Margin="16,0" Padding="0,12" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource LineBrush}">
                 <DockPanel LastChildFill="False">
-                    <ComboBox Width="116" ItemsSource="{Binding SourceLanguages}" SelectedValue="{Binding SourceLanguage}"
+                    <ComboBox x:Name="SourceCombo" Width="116" TextSearch.TextPath="Name" ItemsSource="{Binding SourceLanguages}" SelectedValue="{Binding SourceLanguage}"
                               SelectedValuePath="Code" ItemTemplate="{StaticResource LanguageName}" ToolTip="{s:Str SourceLanguage}"
                               AutomationProperties.AutomationId="SourceCombo" />
                     <Button Margin="4,0,0,0" Style="{StaticResource IconButton}" Command="{Binding SwapCommand}"
@@ -140,7 +140,7 @@
                             AutomationProperties.AutomationId="SwapButton" AutomationProperties.Name="{s:Str SwapLanguages}">
                         <ContentControl Style="{StaticResource Icon}" Content="{StaticResource IconSwap}" />
                     </Button>
-                    <ComboBox Width="116" Margin="4,0,0,0" ItemsSource="{Binding TargetLanguages}" SelectedValue="{Binding TargetLanguage}"
+                    <ComboBox x:Name="TargetCombo" Width="116" Margin="4,0,0,0" TextSearch.TextPath="Name" ItemsSource="{Binding TargetLanguages}" SelectedValue="{Binding TargetLanguage}"
                               SelectedValuePath="Code" ItemTemplate="{StaticResource LanguageName}" ToolTip="{s:Str TargetLanguage}"
                               AutomationProperties.AutomationId="TargetCombo" />
                     <Button Margin="4,0,0,0" Style="{StaticResource IconButton}" Command="{Binding RegionCommand}"

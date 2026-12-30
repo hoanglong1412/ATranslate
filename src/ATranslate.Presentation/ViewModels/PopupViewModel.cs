@@ -57,7 +57,7 @@ public sealed partial class PopupViewModel : ObservableObject
 
         TranslateCommand = new AsyncRelayCommand(TranslateInputAsync, () => IsActive, AsyncRelayCommandOptions.AllowConcurrentExecutions);
 
-        SwapCommand = new RelayCommand(Swap, () => SourceLanguage != Language.AutoCode);
+        SwapCommand = new AsyncRelayCommand(SwapAsync, () => IsActive && !IsBusy && SourceLanguage != Language.AutoCode);
         ToggleActiveCommand = new RelayCommand(hotkeys.Toggle);
         RegionCommand = new AsyncRelayCommand(TranslateRegionAsync, () => IsActive, AsyncRelayCommandOptions.AllowConcurrentExecutions);
         RetryCommand = new AsyncRelayCommand(TranslateInputAsync, () => IsActive, AsyncRelayCommandOptions.AllowConcurrentExecutions);
@@ -88,7 +88,7 @@ public sealed partial class PopupViewModel : ObservableObject
 
     public IAsyncRelayCommand TranslateCommand { get; }
 
-    public IRelayCommand SwapCommand { get; }
+    public IAsyncRelayCommand SwapCommand { get; }
 
     public IRelayCommand ToggleActiveCommand { get; }
 
@@ -146,6 +146,8 @@ public sealed partial class PopupViewModel : ObservableObject
 
     partial void OnIsPinnedChanged(bool value) => _pinButton.IsOn = value;
 
+    partial void OnIsBusyChanged(bool value) => SwapCommand.NotifyCanExecuteChanged();
+
     private async Task AcceptAsync(TextCapture capture)
     {
         if (capture.Error is { } error)
@@ -190,12 +192,20 @@ public sealed partial class PopupViewModel : ObservableObject
         }
     }
 
-    private void Swap()
+    private async Task SwapAsync()
     {
+        var translation = OutputText;
         var (source, target) = (SourceLanguage, TargetLanguage);
         _settings.Update(s => s with { SourceLanguage = target, TargetLanguage = source });
         OnPropertyChanged(nameof(SourceLanguage));
         OnPropertyChanged(nameof(TargetLanguage));
+
+        // Without a translation only the languages change, so that the typed text is kept.
+        if (!string.IsNullOrWhiteSpace(translation))
+        {
+            InputText = translation;
+            await TranslateAsync();
+        }
     }
 
     private void SwitchTheme()
@@ -218,5 +228,6 @@ public sealed partial class PopupViewModel : ObservableObject
         TranslateCommand.NotifyCanExecuteChanged();
         RegionCommand.NotifyCanExecuteChanged();
         RetryCommand.NotifyCanExecuteChanged();
+        SwapCommand.NotifyCanExecuteChanged();
     }
 }

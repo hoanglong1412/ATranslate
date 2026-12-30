@@ -53,7 +53,7 @@ The default direction is English to Vietnamese.
 2. Pick the source and target languages.
 3. Press **Translate**. The translation appears in the bottom box.
 
-The swap button (⇄) exchanges the two languages. It does not move the text, so press **Translate** again. It is disabled while the source is **Auto-detect**.
+The swap button (⇄) exchanges the two languages, moves the translation into the input box and translates it at once. It is disabled while the source is **Auto-detect**, while translating and while the app is inactive.
 
 ![Typing, translating and swapping the languages](docs/images/translate.gif)
 

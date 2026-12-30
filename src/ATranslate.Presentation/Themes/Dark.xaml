@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- Windows 10 cannot blur behind rounded corners, so the panel is opaque. -->
-    <SolidColorBrush x:Key="WindowBackground" Color="#FF101414" />
+    <!-- Windows 10 cannot blur behind rounded corners, so the panel is translucent without blur. -->
+    <SolidColorBrush x:Key="WindowBackground" Color="#D6101414" />
     <SolidColorBrush x:Key="PanelBorderBrush" Color="#24FFFFFF" />
     <SolidColorBrush x:Key="LineBrush" Color="#24FFFFFF" />
     <SolidColorBrush x:Key="FieldBrush" Color="#FF0D1010" />

@@ -4,7 +4,8 @@ The full requirements are in `openspec/specs/`. These are intended, so do not "f
 
 ## Popup
 
-- Swap is disabled while the source is auto-detect. It swaps the two languages only, not the text in the boxes.
+- Swap is disabled while the source is auto-detect, while translating and while inactive. It moves the translation into the input and translates it; with an empty output it swaps the languages only.
+- `TypeAheadKeys` takes letters before typing tools such as UniKey while a language list has the focus; without it Telex turns "ger" into "gẻ". The lists need `TextSearch.TextPath`, because they use an item template.
 - The error box sits above the translation. It stays while the user edits the input and clears when the next translation starts.
 - **Try again** appears for translation errors except `TextTooLong`. Capture errors (selection, screen, OCR) have none.
 - A translation error clears the output box.

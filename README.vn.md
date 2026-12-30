@@ -53,7 +53,7 @@ Mặc định dịch từ tiếng Anh sang tiếng Việt.
 2. Chọn ngôn ngữ nguồn và đích.
 3. Bấm **Translate**. Bản dịch hiện ở ô dưới.
 
-Nút đảo (⇄) đổi chỗ hai ngôn ngữ. Nó không chuyển nội dung, nên bạn bấm **Translate** lại. Khi nguồn là **Auto-detect** thì nút này bị mờ.
+Nút đảo (⇄) đổi chỗ hai ngôn ngữ, đưa bản dịch lên ô nhập và dịch ngay. Nút bị mờ khi nguồn là **Auto-detect**, khi đang dịch và khi app đang tắt.
 
 ![Gõ, dịch và đảo ngôn ngữ](docs/images/translate.gif)
 

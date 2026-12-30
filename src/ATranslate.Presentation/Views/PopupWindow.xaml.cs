@@ -31,6 +31,8 @@ public partial class PopupWindow : Window
         DataContext = viewModel;
         TitleBar.MouseLeftButtonDown += OnDrag;
         CloseButton.Click += (_, _) => Hide();
+        TypeAheadKeys.Attach(SourceCombo);
+        TypeAheadKeys.Attach(TargetCombo);
     }
 
     /// <summary>Set when the app exits, so that closing really closes.</summary>
