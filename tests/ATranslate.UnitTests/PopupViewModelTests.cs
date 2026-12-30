@@ -283,4 +283,37 @@ public class PopupViewModelTests
         Assert.False(popup.ViewModel.SwapCommand.CanExecute(null));
     }
 
+
+    [Fact]
+    public async Task EmptyingTheInputClearsTheOutputAndTheError()
+    {
+        var popup = new Popup();
+        popup.ViewModel.InputText = "a";
+        popup.Engine.Reply = _ => TranslationOutcome.Failure(AppError.Timeout);
+        await popup.ViewModel.TranslateCommand.ExecuteAsync(null);
+        popup.ViewModel.OutputText = "old";
+
+        popup.ViewModel.InputText = "";
+
+        Assert.Equal("", popup.ViewModel.OutputText);
+        Assert.Null(popup.ViewModel.ErrorMessage);
+        Assert.False(popup.ViewModel.CanRetry);
+    }
+
+    [Fact]
+    public async Task EmptyingTheInputDropsTheRunningTranslation()
+    {
+        var popup = new Popup();
+        popup.Engine.Reply = null;
+        popup.ViewModel.InputText = "a";
+        var running = popup.ViewModel.TranslateCommand.ExecuteAsync(null);
+
+        popup.ViewModel.InputText = "";
+        popup.Engine.Requests[0].Answer.TrySetResult(TranslationOutcome.Success("late"));
+        await running;
+
+        Assert.Equal("", popup.ViewModel.OutputText);
+        Assert.Null(popup.ViewModel.ErrorMessage);
+        Assert.False(popup.ViewModel.IsBusy);
+    }
 }

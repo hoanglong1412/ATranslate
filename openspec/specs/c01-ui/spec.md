@@ -44,6 +44,18 @@ The user SHALL be able to type, select, copy and edit text in both input and out
 - **WHEN** the text is longer than a box
 - **THEN** the user can scroll to read all of it
 
+### Requirement: Empty input clears the result
+
+When the input box is emptied, the popup SHALL clear the output box and the error box, and ignore a translation that is still running.
+
+#### Scenario: Input is erased
+- **WHEN** the user deletes all the text in the input box
+- **THEN** the output box and the error box are cleared
+
+#### Scenario: Erased while translating
+- **WHEN** the input box is emptied while a translation is in progress
+- **THEN** the spinner stops and the late answer does not appear
+
 ### Requirement: Translation controls
 
 The popup SHALL show source and target language selectors and a Translate button between the two boxes.

@@ -144,6 +144,21 @@ public sealed partial class PopupViewModel : ObservableObject
 
     private static string IconFor(AppTheme theme) => theme == AppTheme.Dark ? SunIcon : MoonIcon;
 
+    // A translation and its error belong to the input, so they go when the input is emptied.
+    partial void OnInputTextChanged(string value)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+        {
+            return;
+        }
+
+        _coordinator.Cancel();
+        IsBusy = false;
+        OutputText = "";
+        ErrorMessage = null;
+        CanRetry = false;
+    }
+
     partial void OnIsPinnedChanged(bool value) => _pinButton.IsOn = value;
 
     partial void OnIsBusyChanged(bool value) => SwapCommand.NotifyCanExecuteChanged();

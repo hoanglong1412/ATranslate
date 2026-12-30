@@ -11,7 +11,14 @@ public sealed class TranslationCoordinator(ITranslationEngineSource engines, Tim
 
     private CancellationTokenSource? _running;
 
-    /// <summary>Returns null when a newer request replaced this one, so its answer must be ignored.</summary>
+    /// <summary>Drops the running translation; its answer is ignored.</summary>
+    public void Cancel()
+    {
+        _running?.Cancel();
+        _running = null;
+    }
+
+    /// <summary>Returns null when a newer request or a cancel replaced this one, so its answer must be ignored.</summary>
     public async Task<TranslationOutcome?> TranslateAsync(string text, LanguagePair languages)
     {
         _running?.Cancel();
