@@ -4,9 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-ATranslate is a WPF tray app that translates text: typed, selected in another app (Alt+D) or read from a screen region with OCR (Alt+S). The specs are in `openspec/specs/`. The design of the first change is in `openspec/changes/archive/2026-12-30-add-hotkey-translate/`; `decisions.md` there lists what was decided during implementation.
+ATranslate is a WPF tray app that translates text: typed, selected in another app (Alt+D) or read from a screen region with OCR (Alt+S).
 
-`llmwiki/README.md` indexes notes on how the code works, where to change it and how to test it. Read the page that fits the task, and update it when your change makes it wrong.
+`docs/` is the single source of truth for behaviour, architecture, development and testing. `docs/README.md` is the index; read the page that fits the task.
+
+- `docs/features/` holds the required behaviour. If the code differs, one of them is wrong: ask, or fix it in the same commit.
+- When a change makes a page wrong, update it in the same commit, both `page.md` and `page.vn.md`. The English page is the original.
+- State a fact on one page only and link to it. Do not link from `docs/` to `openspec/` or `llmwiki/`: both may be removed.
+- `openspec/` holds plans and history of changes, and `llmwiki/` older notes for agents. Where they differ from `docs/`, `docs/` is right.
 
 ## Layout
 
@@ -48,7 +53,7 @@ Write comments in all files in English. `CLAUDE.local.md` is a personal file and
 - `.githooks/pre-commit` (every commit) and `.claude/settings.json` (before Claude Code ends a turn with uncommitted source changes) run PowerShell 5.1 pipelines that check the format, then build Debug and Release with no errors or warnings.
 - `.github/workflows/on-push.yml` runs the same checks on every push. `global.json` pins the .NET 8 SDK.
 - The first build sets `core.hooksPath`; to enable it without building, run `git config core.hooksPath .githooks`.
-- See `scripts/README.md` for the layout, the pipeline config and the exit codes, and `scripts/CLAUDE.md` before changing the scripts.
+- See `docs/development.md` for the pipeline config and the exit codes, and `scripts/CLAUDE.md` before changing the scripts.
 
 ## Exit codes and other magic numbers
 

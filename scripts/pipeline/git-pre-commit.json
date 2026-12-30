@@ -1,5 +1,5 @@
 // Pipeline config. Lines starting with // are comments; do not put comments
-// after a value. Field reference: scripts/README.md.
+// after a value. Field reference: docs/development.md.
 //
 // settings.export_report : yes | no | failure_only   (default: failure_only)
 // steps[].on_failure     : stop | continue | skip | retry,<count>

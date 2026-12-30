@@ -2,7 +2,7 @@
 
 A Windows tray app that translates text you type, text you select in another app, or text on your screen.
 
-[Tiếng Việt](README.vn.md)
+[Tiếng Việt](README.vn.md) · [Developer documentation](docs/README.md)
 
 ![The popup with a translation](docs/images/popup.png)
 

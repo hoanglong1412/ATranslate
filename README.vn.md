@@ -2,7 +2,7 @@
 
 Ứng dụng Windows nằm ở khay hệ thống, dịch chữ bạn gõ, chữ đang bôi đen trong app khác, hoặc chữ trên màn hình.
 
-[English](README.md)
+[English](README.md) · [Tài liệu cho developer](docs/README.vn.md)
 
 ![Popup đang hiển thị bản dịch](docs/images/popup.png)
 

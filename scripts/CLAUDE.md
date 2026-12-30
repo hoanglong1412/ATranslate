@@ -1,7 +1,7 @@
 # scripts/CLAUDE.md
 
 Guidance for working on the scripts in this folder. `README.md` here describes the
-layout, the pipeline config and the exit codes.
+layout, `docs/development.md` the pipeline config and the exit codes.
 
 ## Rules
 
@@ -17,7 +17,7 @@ layout, the pipeline config and the exit codes.
 
 1. Write `checks/<name>.ps1`; add an exit code to `lib/constants.ps1` if it needs one.
 2. Add a step to each config in `pipeline/` that should run it.
-3. Update `README.md`, and the Solution Items in `ATranslate.sln`.
+3. Update `docs/development.md` and its Vietnamese copy, and the Solution Items in `ATranslate.sln`.
 
 ## Testing a change
 
