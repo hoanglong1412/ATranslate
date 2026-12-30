@@ -10,11 +10,14 @@
     <WindowsSdkPackageVersion>10.0.19041.53</WindowsSdkPackageVersion>
   </PropertyGroup>
 
-  <!-- Git does not enable repository hooks on clone, so the first build does it. -->
+  <!-- Git does not enable repository hooks on clone, so the first build does it.
+       Projects built in parallel run this together and all but one fail to lock .git/config, which is harmless. -->
   <Target Name="SetGitHooksPath" BeforeTargets="Build" Condition="Exists('$(MSBuildThisFileDirectory).git')">
     <Exec Command="git config core.hooksPath .githooks"
           WorkingDirectory="$(MSBuildThisFileDirectory)"
-          ContinueOnError="true" />
+          IgnoreExitCode="true"
+          IgnoreStandardErrorWarningFormat="true"
+          StandardErrorImportance="low" />
   </Target>
 
 </Project>
