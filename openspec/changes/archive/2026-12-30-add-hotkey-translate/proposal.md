@@ -31,11 +31,11 @@
 **Popup**
 
 15. The popup is a separate window with editable input and output boxes.
-16. It has language selection, a Translate button, a progress bar and a red error box.
+16. It has language selection, a Translate button, a spinner and a red error box.
 17. It has pin-on-top, theme and settings buttons.
 18. It opens bottom-right of the primary screen, not at the mouse; a moved position is kept.
 19. The close button hides the popup to the tray; the tray menu has Show and Exit.
-20. The popup and settings screen have dark and light themes in a glass style.
+20. The popup and settings screen have dark and light themes in a flat panel style.
 
 **Settings**
 

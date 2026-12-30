@@ -75,27 +75,71 @@ Popup SHALL hiện ra khi một lần dịch được gọi bằng phím tắt.
 
 ### Requirement: Progress indication
 
-Popup SHALL hiện thanh tiến trình chạy liên tục trong lúc đang dịch.
+Popup SHALL hiện vòng quay trên nút Translate và làm mờ bản dịch cũ trong lúc đang dịch.
 
 #### Scenario: While translating
 - **WHEN** đang dịch
-- **THEN** thanh tiến trình chạy, không hiện chữ "Translating..."
+- **THEN** vòng quay chạy, không hiện chữ "Translating..."
 
 #### Scenario: Translation ends
 - **WHEN** dịch xong hoặc lỗi
-- **THEN** thanh tiến trình biến mất
+- **THEN** vòng quay biến mất
 
 ### Requirement: Error box
 
-Popup SHALL hiện lỗi dịch trong hộp đỏ tại ô input.
+Popup SHALL hiện lỗi dịch trong hộp đỏ phía trên bản dịch.
 
 #### Scenario: Error is shown
 - **WHEN** dịch thất bại, ví dụ không nhận diện được chữ hoặc request timeout
-- **THEN** hộp đỏ tại ô input cho biết lỗi gì
+- **THEN** hộp đỏ phía trên bản dịch cho biết lỗi gì
 
 #### Scenario: Error is cleared
 - **WHEN** một lần dịch mới bắt đầu
 - **THEN** hộp lỗi cũ biến mất
+
+#### Scenario: Try again
+- **WHEN** dịch vụ dịch bị lỗi và người dùng bấm Try again
+- **THEN** chữ trong ô input được dịch lại
+
+#### Scenario: Nothing to try again
+- **WHEN** chữ quá dài, hoặc không đọc được chữ từ vùng bôi đen hay màn hình
+- **THEN** hộp lỗi không có nút Try again
+
+### Requirement: Popup controls
+
+Popup SHALL có nút đảo ngôn ngữ, copy từng ô, bật/tắt app và chọn vùng màn hình.
+
+#### Scenario: Swap languages
+- **WHEN** ngôn ngữ nguồn không phải tự nhận diện và người dùng bấm nút đảo
+- **THEN** ngôn ngữ nguồn và đích đổi chỗ
+
+#### Scenario: Nothing to swap
+- **WHEN** ngôn ngữ nguồn là tự nhận diện
+- **THEN** nút đảo bị disable
+
+#### Scenario: Copy
+- **WHEN** người dùng bấm nút copy của ô có chữ
+- **THEN** chữ nằm trên clipboard và nút báo đã copy trong giây lát
+
+#### Scenario: Empty box
+- **WHEN** ô trống
+- **THEN** nút copy của ô đó bị disable
+
+#### Scenario: Active switch
+- **WHEN** người dùng bấm công tắc trên thanh tiêu đề
+- **THEN** app chuyển giữa active và inactive
+
+#### Scenario: Region button
+- **WHEN** app đang active và người dùng bấm nút chọn vùng
+- **THEN** bắt đầu chọn vùng màn hình, như khi bấm phím tắt
+
+### Requirement: Popup size
+
+Popup và màn hình cài đặt SHALL mở ở cỡ 480 x 440 và co giãn được, tối thiểu 440 x 360.
+
+#### Scenario: Resize
+- **WHEN** người dùng kéo cạnh hoặc góc
+- **THEN** cửa sổ đổi cỡ theo, nhưng không nhỏ hơn mức tối thiểu
 
 ### Requirement: Active state in the title bar
 
@@ -131,7 +175,7 @@ Popup SHALL có nút icon mở màn hình cài đặt.
 
 ### Requirement: Dark and light themes
 
-Popup và màn hình cài đặt SHALL có theme dark và light, đều kiểu glass.
+Popup và màn hình cài đặt SHALL có theme dark và light, đều là kiểu khung phẳng.
 
 #### Scenario: Default theme
 - **WHEN** người dùng mở app lần đầu tiên

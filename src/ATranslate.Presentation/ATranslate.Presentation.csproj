@@ -11,6 +11,7 @@
     <AssemblyName>ATranslate</AssemblyName>
     <RootNamespace>ATranslate</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Resources\AppIcons\ATranslate.ico</ApplicationIcon>
     <!-- The manifest sets the DPI mode, which is what WPF reads. -->
     <NoWarn>$(NoWarn);WFAC010</NoWarn>
   </PropertyGroup>
@@ -33,6 +34,7 @@
 
   <ItemGroup>
     <Content Include="Config\engines.json" Link="engines.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Resources\AppIcons\tray-*.ico" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

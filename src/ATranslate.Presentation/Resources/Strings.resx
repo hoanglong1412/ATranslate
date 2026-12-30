@@ -8,6 +8,12 @@
   <data name="StateActive" xml:space="preserve"><value>Active</value></data>
   <data name="StateInactive" xml:space="preserve"><value>Inactive</value></data>
   <data name="Translate" xml:space="preserve"><value>Translate</value></data>
+  <data name="SwapLanguages" xml:space="preserve"><value>Swap languages</value></data>
+  <data name="CopySource" xml:space="preserve"><value>Copy source text</value></data>
+  <data name="CopyTranslation" xml:space="preserve"><value>Copy translation</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="CopyFailed" xml:space="preserve"><value>Copy failed</value></data>
+  <data name="Retry" xml:space="preserve"><value>Try again</value></data>
   <data name="InputPlaceholder" xml:space="preserve"><value>Type or paste text to translate</value></data>
   <data name="OutputPlaceholder" xml:space="preserve"><value>Translation</value></data>
   <data name="SourceLanguage" xml:space="preserve"><value>Source language</value></data>

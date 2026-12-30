@@ -16,6 +16,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Directory.Build.props = Directory.Build.props
 		global.json = global.json
 		README.md = README.md
+		README.vn.md = README.vn.md
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".claude", ".claude", "{F6510A20-EBA0-7BB3-392B-E10C7E27FCE4}"
@@ -305,6 +306,29 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c06-settings", "c06-setting
 		openspec\specs\c06-settings\spec.md = openspec\specs\c06-settings\spec.md
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "llmwiki", "llmwiki", "{E7561BAA-7D02-4EF1-B002-6475E1F10F51}"
+	ProjectSection(SolutionItems) = preProject
+		llmwiki\README.md = llmwiki\README.md
+		llmwiki\architecture.md = llmwiki\architecture.md
+		llmwiki\behaviour.md = llmwiki\behaviour.md
+		llmwiki\pitfalls.md = llmwiki\pitfalls.md
+		llmwiki\recipes.md = llmwiki\recipes.md
+		llmwiki\testing.md = llmwiki\testing.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{9EFBC7F8-B257-408B-8A39-CED978B5E1F7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "images", "images", "{14398257-B4E5-4616-A738-22C3C69E30A4}"
+	ProjectSection(SolutionItems) = preProject
+		docs\images\error.png = docs\images\error.png
+		docs\images\light.png = docs\images\light.png
+		docs\images\popup.png = docs\images\popup.png
+		docs\images\region.gif = docs\images\region.gif
+		docs\images\selection.gif = docs\images\selection.gif
+		docs\images\settings.png = docs\images\settings.png
+		docs\images\translate.gif = docs\images\translate.gif
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -347,6 +371,7 @@ Global
 		SolutionGuid = {E5C984A0-8222-4D73-8607-8F495975019B}
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{14398257-B4E5-4616-A738-22C3C69E30A4} = {9EFBC7F8-B257-408B-8A39-CED978B5E1F7}
 		{F0E5F28C-F83B-4D22-B2BC-907C1971458E} = {6C1F8D32-AE55-4A7B-82F4-3D9B7EA20518}
 		{515C5B79-07BA-4075-B2C8-73B7B00C7E21} = {35AD747E-D8F9-678F-54BC-8A4E954C7157}
 		{CA4C2AC7-943B-4237-AFEB-C65BB47484DB} = {35AD747E-D8F9-678F-54BC-8A4E954C7157}

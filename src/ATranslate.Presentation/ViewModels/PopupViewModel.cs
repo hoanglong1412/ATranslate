@@ -31,6 +31,10 @@ public sealed partial class PopupViewModel : ObservableObject
     [ObservableProperty]
     private bool _isBusy;
 
+    /// <summary>True while the shown error is one that translating again may fix.</summary>
+    [ObservableProperty]
+    private bool _canRetry;
+
     [ObservableProperty]
     private bool _isPinned;
 
@@ -52,6 +56,11 @@ public sealed partial class PopupViewModel : ObservableObject
         SourceLanguages = [new Language(Language.AutoCode, Strings.Get("AutoDetect")), .. languages];
 
         TranslateCommand = new AsyncRelayCommand(TranslateInputAsync, () => IsActive, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+
+        SwapCommand = new AsyncRelayCommand(SwapAsync, () => IsActive && !IsBusy && SourceLanguage != Language.AutoCode);
+        ToggleActiveCommand = new RelayCommand(hotkeys.Toggle);
+        RegionCommand = new AsyncRelayCommand(TranslateRegionAsync, () => IsActive, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+        RetryCommand = new AsyncRelayCommand(TranslateInputAsync, () => IsActive, AsyncRelayCommandOptions.AllowConcurrentExecutions);
 
         _pinButton = new HeaderButton("PinButton", "IconPin", "Pin", new RelayCommand(() => IsPinned = !IsPinned));
         _themeButton = new HeaderButton("ThemeButton", IconFor(settings.Current.Theme), "Theme", new RelayCommand(SwitchTheme));
@@ -79,6 +88,14 @@ public sealed partial class PopupViewModel : ObservableObject
 
     public IAsyncRelayCommand TranslateCommand { get; }
 
+    public IAsyncRelayCommand SwapCommand { get; }
+
+    public IRelayCommand ToggleActiveCommand { get; }
+
+    public IAsyncRelayCommand RegionCommand { get; }
+
+    public IAsyncRelayCommand RetryCommand { get; }
+
     public bool IsActive => _hotkeys.IsActive;
 
     public string StateText => Strings.Get(IsActive ? "StateActive" : "StateInactive");
@@ -92,6 +109,7 @@ public sealed partial class PopupViewModel : ObservableObject
             {
                 _settings.Update(s => s with { SourceLanguage = value });
                 OnPropertyChanged();
+                SwapCommand.NotifyCanExecuteChanged();
             }
         }
     }
@@ -126,12 +144,30 @@ public sealed partial class PopupViewModel : ObservableObject
 
     private static string IconFor(AppTheme theme) => theme == AppTheme.Dark ? SunIcon : MoonIcon;
 
+    // A translation and its error belong to the input, so they go when the input is emptied.
+    partial void OnInputTextChanged(string value)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+        {
+            return;
+        }
+
+        _coordinator.Cancel();
+        IsBusy = false;
+        OutputText = "";
+        ErrorMessage = null;
+        CanRetry = false;
+    }
+
     partial void OnIsPinnedChanged(bool value) => _pinButton.IsOn = value;
+
+    partial void OnIsBusyChanged(bool value) => SwapCommand.NotifyCanExecuteChanged();
 
     private async Task AcceptAsync(TextCapture capture)
     {
         if (capture.Error is { } error)
         {
+            CanRetry = false;
             ErrorMessage = Strings.For(error);
             ShowRequested?.Invoke(this, EventArgs.Empty);
         }
@@ -149,6 +185,7 @@ public sealed partial class PopupViewModel : ObservableObject
     private async Task TranslateAsync()
     {
         ErrorMessage = null;
+        CanRetry = false;
         IsBusy = true;
         var outcome = await _coordinator.TranslateAsync(InputText, new LanguagePair(SourceLanguage, TargetLanguage));
         if (outcome is null)
@@ -161,11 +198,28 @@ public sealed partial class PopupViewModel : ObservableObject
         if (outcome.Error is { } error)
         {
             OutputText = "";
+            CanRetry = error != AppError.TextTooLong;
             ErrorMessage = Strings.For(error);
         }
         else
         {
             OutputText = outcome.Text ?? "";
+        }
+    }
+
+    private async Task SwapAsync()
+    {
+        var translation = OutputText;
+        var (source, target) = (SourceLanguage, TargetLanguage);
+        _settings.Update(s => s with { SourceLanguage = target, TargetLanguage = source });
+        OnPropertyChanged(nameof(SourceLanguage));
+        OnPropertyChanged(nameof(TargetLanguage));
+
+        // Without a translation only the languages change, so that the typed text is kept.
+        if (!string.IsNullOrWhiteSpace(translation))
+        {
+            InputText = translation;
+            await TranslateAsync();
         }
     }
 
@@ -187,5 +241,8 @@ public sealed partial class PopupViewModel : ObservableObject
         OnPropertyChanged(nameof(IsActive));
         OnPropertyChanged(nameof(StateText));
         TranslateCommand.NotifyCanExecuteChanged();
+        RegionCommand.NotifyCanExecuteChanged();
+        RetryCommand.NotifyCanExecuteChanged();
+        SwapCommand.NotifyCanExecuteChanged();
     }
 }
